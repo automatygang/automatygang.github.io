@@ -172,6 +172,29 @@ details li{margin:4px 0}
 .sheet button:active{background:#cfe9ef}
 .sheet.reg button{background:#ececec;color:#777;font-style:italic}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
+.pend{background:#ffcf33;color:#111;font-weight:700;font-size:13px;padding:6px 10px;border-radius:8px;box-shadow:0 2px 0 #b8901a;animation:pb .7s infinite alternate}
+@keyframes pb{to{background:#ffe27a}}
+.wscene{position:absolute;inset:0;z-index:9;display:none;flex-direction:column;background:#0f2747}
+.wscene.on{display:flex}
+.hall{position:relative;flex:1;min-height:0;overflow:hidden}
+.hall>svg{position:absolute;inset:0;width:100%;height:100%}
+.dsign{position:absolute;top:10px;transform:translateX(-50%);color:#fff;font-weight:800;font-size:11px;padding:4px 7px;border-radius:5px;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.dsign.hi{outline:3px solid #ffcf33;font-size:13px}
+.prop{position:absolute;top:44%;transform:translateX(-50%);width:58px}
+.prop svg{display:block;width:100%;height:auto}
+.prop .kz{height:16px;background:#2b2f36;border:3px solid #9aa3ad;border-radius:4px;margin-top:6px;box-shadow:0 6px 0 #d8b88a}
+.prop .ki{display:flex;gap:6px;justify-content:center}.prop .ki i{width:16px;height:30px;background:#d8b88a;border-top:8px solid #26313f;border-radius:3px}
+.walker{position:absolute;bottom:6%;width:74px;transform:translateX(-50%)}
+.walker .bob{animation:bob .32s infinite alternate ease-in-out}
+.walker.flip .bob{transform:scaleX(-1)}
+.walker.flip .bob{animation-name:bobf}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6px) rotate(2deg)}}
+@keyframes bobf{from{transform:scaleX(-1) translateY(0)}to{transform:scaleX(-1) translateY(-6px) rotate(2deg)}}
+.wtxt{background:#0f2747;color:#fff;padding:14px 18px 20px;display:grid;gap:6px;text-align:center}
+.wtxt h3{margin:0;font-size:24px;font-weight:800;line-height:1.1}
+.wtxt p{margin:0;color:#d6e2f2;font-size:16px}
+.wtxt small{color:#9fe6c0;font-size:14px}
+.dim{position:absolute;inset:0;z-index:10;background:#000;opacity:0;pointer-events:none}
 .banner{position:absolute;inset:0;z-index:8;background:rgba(7,22,41,.88);display:none;place-items:center;padding:24px;text-align:center}
 .banner.on{display:grid}
 .banner .box{max-width:380px;display:grid;gap:12px;justify-items:center}
@@ -269,6 +292,8 @@ details li{margin:4px 0}
   </div>
   <div class="regtag" id="regtag">PASKOWY UŚMIECH FACHOWCA</div>
   <div class="fx" id="fx"></div>
+  <div class="wscene" id="wscene"></div>
+  <div class="dim" id="dim"></div>
   <div class="banner" id="banner"><div class="box" id="bbox"></div></div>
 </section>
 
@@ -300,44 +325,45 @@ bud:[['🧱','Cegły',4],['🪨','Cement 25 kg',4],['🪵','Deski',3],['🔩','K
 
 const Q={
 kasy:[
-["Czy ten młotek jest do gwoździ, czy bardziej uniwersalny?",[["Do gwoździ, ale z wiarą da radę wszystkiemu",0,15,"No i to rozumiem!"],["Proszę zapytać na dziale narzędzi",-6,0,"Byłem! Odesłali mnie tutaj!"],["Głównie do kciuków, sprawdzone",-2,8,"Hehe… dobra."]]],
+["Czy ten młotek jest do gwoździ, czy bardziej uniwersalny?",[["Do gwoździ, ale z wiarą da radę wszystkiemu",0,15,"No i to rozumiem!"],["Proszę zapytać na dziale narzędzi",-6,0,"Był{em}! Odesłali mnie tutaj!"],["Głównie do kciuków, sprawdzone",-2,8,"Hehe… dobra."]]],
 ["A ta żarówka na pewno świeci?",[["Proszę zachować paragon – w razie czego wymienimy",0,15,"Konkretnie."],["Jak się ją włączy, to tak",-4,6,"Bardzo śmieszne."],["Producent przysięga",-1,10,"No dobra."]]],
-["Są jeszcze te śruby, co były w promocji w 2019?",[["Promocja minęła, ale śruby wciąż kręcą",0,12,"Szkoda… biorę."],["Tylko w muzeum handlu",-5,4,"Złożę skargę!"],["Sprawdzę w systemie… niestety nie",-2,9,"Wiedziałem."]]],
+["Są jeszcze te śruby, co były w promocji w 2019?",[["Promocja minęła, ale śruby wciąż kręcą",0,12,"Szkoda… biorę."],["Tylko w muzeum handlu",-5,4,"Złożę skargę!"],["Sprawdzę w systemie… niestety nie",-2,9,"Wiedział{em}."]]],
 ["Dlaczego tak długo? Stoję tu od wieków!",[["Przepraszam, robię co mogę – już obsługuję",-2,12,"No… dobrze."],["Od dwóch minut, mam zegarek",-8,2,"Pyskata obsługa!"],["Zapraszam na samoobsługę",-4,6,"Tam też jest kolejka!"]]],
-["Mam kartę stałego klienta, ale w drugim telefonie, w domu.",[["Wyszukam po numerze telefonu",0,15,"O, nie wiedziałem!"],["To następnym razem",-2,8,"Szkoda."],["To niech Pan po niego pojedzie",-7,2,"Słucham?!"]]],
-["Który klej jest najmocniejszy na świecie?",[["Ten od kolejki – nikt się nie odkleja",-1,12,"Haha, dobre."],["Doradca na dziale chemii dobierze",0,10,"Dzięki."],["Ten, który Pan trzyma",0,8,"No to biorę."]]]],
+["Mam kartę stałego klienta, ale w drugim telefonie, w domu.",[["Wyszukam po numerze telefonu",0,15,"O, nie wiedziałem!"],["To następnym razem",-2,8,"Szkoda."],["To niech {Pk} po niego pojedzie",-7,2,"Słucham?!"]]],
+["Który klej jest najmocniejszy na świecie?",[["Ten od kolejki – nikt się nie odkleja",-1,12,"Haha, dobre."],["Doradca na dziale chemii dobierze",0,10,"Dzięki."],["Ten, który {Pk} trzyma",0,8,"No to biorę."]]]],
 ogrod:[
 ["Czy monstera przeżyje zimę na balkonie?",[["Nie – to roślina tropikalna, tylko w domu",2,20,"Dzięki, monstera uratowana!"],["Jak się ją opatuli kocem…",-4,5,"Spróbuję!"],["Zależy od optymizmu",-2,6,"Hm."]]],
 ["Ile razy podlewać kaktusa?",[["Rzadko – raz na 2–3 tygodnie latem, zimą prawie wcale",2,20,"Ekspert!"],["Codziennie, z miłością",-4,4,"Ok…"],["Wcale, to plastik",-3,4,"Jak to plastik?!"]]],
 ["Ten nawóz jest do pomidorów czy do trawy?",[["Na etykiecie: uniwersalny – do obu",1,15,"Super."],["Do pomidorów rosnących na trawie",-3,5,"Co?"],["Proszę zapytać doradcę",-2,8,"Nikogo nie ma!"]]],
-["Dlaczego mój storczyk umarł, skoro podlewałam go codziennie?",[["Był przelany – storczyk lubi przeschnąć",2,20,"Oj… to biorę nowego."],["Bo nie kupiła Pani dwóch",-3,6,"Sprytne."],["Taki jego los",-2,4,"Słucham?"]]],
+["Dlaczego mój storczyk umarł, skoro podlewał{em} go codziennie?",[["Był przelany – storczyk lubi przeschnąć",2,20,"Oj… to biorę nowego."],["Bo nie kupi{ła} {Pk} dwóch",-3,6,"Sprytne."],["Taki jego los",-2,4,"Słucham?"]]],
 ["Ta ziemia jest organiczna?",[["Torf i kompost – skład jest na worku",1,15,"Dziękuję."],["Ziemia jest z Ziemi",-2,8,"Mądrala."],["Nie wiem, ja tylko kasuję",-4,4,"Nikt tu nic nie wie!"]]],
-["Która roślina przeżyje, jak wyjadę na miesiąc?",[["Zamiokulkas – prawie niezniszczalny",2,20,"Biorę!"],["Sztuczna, z działu dekoracji",0,12,"Też o tym myślałem."],["Żadna, proszę nie wyjeżdżać",-3,5,"…"]]]],
+["Która roślina przeżyje, jak wyjadę na miesiąc?",[["Zamiokulkas – prawie niezniszczalny",2,20,"Biorę!"],["Sztuczna, z działu dekoracji",0,12,"Też o tym myślał{em}."],["Żadna, proszę nie wyjeżdżać",-3,5,"…"]]]],
 bud:[
-["Mogę zapłacić za cement teraz, a odebrać za tydzień?",[["Tak, zrobimy odbiór odroczony",1,15,"Super."],["Tylko jak zabierze Pan dziś",-3,6,"Szkoda."],["Cement nie czeka",-2,5,"Co?"]]],
+["Mogę zapłacić za cement teraz, a odebrać za tydzień?",[["Tak, zrobimy odbiór odroczony",1,15,"Super."],["Tylko jak zabierze {Pk} dziś",-3,6,"Szkoda."],["Cement nie czeka",-2,5,"Co?"]]],
 ["Paleta cegieł zmieści się do małego hatchbacka?",[["Mamy wynajem przyczepki",1,18,"O, to biorę!"],["Na raty – w kilku kursach",0,10,"No to jadę."],["Do hatchbacka mieści się hatchback",-2,8,"Haha…"]]],
-["Zamknijcie tę bramę, bo marznę!",[["Też marznę – zgłoszę kierowniczce",0,10,"Solidarność!"],["To brama dla wózków widłowych, niestety",-1,12,"Rozumiem…"],["To niech Pan kupi polar, dział odzieży",-4,5,"Bezczelność!"]]],
+["Zamknijcie tę bramę, bo marznę!",[["Też marznę – zgłoszę kierowniczce",0,10,"Solidarność!"],["To brama dla wózków widłowych, niestety",-1,12,"Rozumiem…"],["To niech {Pk} kupi polar, dział odzieży",-4,5,"Bezczelność!"]]],
 ["Czemu deska krzywa? Chcę prostą!",[["Pomogę wymienić na prostą",-2,15,"Dzięki."],["Drewno żyje",-1,8,"Moje też."],["Proste są w innym markecie",-5,2,"Skarga!"]]],
 ["Rabacik dla fachowca będzie?",[["Karta firmowa daje rabat – mogę założyć",1,18,"O, dawaj!"],["Ceny są stałe",-2,8,"Szkoda."],["Uśmiech gratis",-1,10,"No dobra."]]]]};
 
-const BOOM=["Jednak nie pasuje do koncepcji.","Żona mówi, że kolor jest „zbyt pistacjowy”.","Doszedłem do samochodu i mi się odwidziało.","W internecie jest taniej. O 20 groszy.","Jest za ciężkie. Odkryłem to, niosąc.","Okazało się, że w domu mam już trzy takie.","Teść mówi, że lepsze były w latach 90.","Pies na to krzywo spojrzał.","Zmierzyłem w głowie i nie pasuje."];
-const BOOMA=[["Przyjmuję zwrot – poproszę paragon",-3,15,"Proszę, jeszcze ciepły."],["Zwroty w Punkcie Obsługi Klienta",-6,4,"Gdzie to jest?! To drugi koniec hali!"],["Może da mu Pan jeszcze szansę?",-4,8,"…Pomyślę. Ale wrócę."]];
+const BOOM=["Jednak nie pasuje do koncepcji.","{żona} mówi, że kolor jest „zbyt pistacjowy”.","{doszedł} do samochodu i mi się odwidziało.","W internecie jest taniej. O 20 groszy.","Jest za ciężkie. Odkrył{em} to, niosąc.","Okazało się, że w domu mam już trzy takie.","Teść mówi, że lepsze były w latach 90.","Pies na to krzywo spojrzał.","Zmierzył{em} w głowie i nie pasuje."];
+const BOOMA=[["Przyjmuję zwrot – poproszę paragon",-3,15,"Proszę, jeszcze ciepły."],["Zwroty w Punkcie Obsługi Klienta",-6,4,"Gdzie to jest?! To drugi koniec hali!"],["Może da mu {Pk} jeszcze szansę?",-4,8,"…Pomyślę. Ale wrócę."]];
 const BOSS=[
 ["Na półce było 19,99, a tu 21,49! Oszustwo!",["Sprawdzę etykietę i wyrównam, jeśli to nasz błąd","Taki mamy system","To pewnie stara etykieta, nie mój problem"]],
 ["Chcę rozmawiać z kierownikiem! NATYCHMIAST!",["Wezwę kierowniczkę, a w międzyczasie pomogę, ile mogę","Kierowniczka jest na innym dziale","Kierowniczka też nie lubi krzyku"]],
-["Dlaczego czynne są tylko dwie kasy?! Skandal!",["Rozumiem – brakuje nam ludzi, obsługuję najszybciej, jak mogę","Bo nie ma kasjerów","Niech Pan usiądzie na trzeciej"]],
-["Ten worek jest pęknięty! Należy mi się 50% rabatu!",["Wymienię na cały albo naliczę rabat zgodnie z zasadami","Mogę dać 5%","To niech Pan go nie bierze"]],
+["Dlaczego czynne są tylko dwie kasy?! Skandal!",["Rozumiem – brakuje nam ludzi, obsługuję najszybciej, jak mogę","Bo nie ma kasjerów","Niech {Pk} usiądzie na trzeciej"]],
+["Ten worek jest pęknięty! Należy mi się 50% rabatu!",["Wymienię na cały albo naliczę rabat zgodnie z zasadami","Mogę dać 5%","To niech {Pk} go nie bierze"]],
 ["Zapłacę bonem z 2018 roku. Jest ważny, bo ja tak mówię!",["Sprawdzę – jeśli wygasł, pokażę zasady i coś zaproponuję","Bon wygasł, przykro mi","Ja też mówię różne rzeczy"]],
-["Wystawię wam jedną gwiazdkę w internecie!",["Szkoda – chętnie najpierw rozwiążę problem","Ma Pan prawo","Proszę pisać, chętnie poczytam"]],
-["Przychodzę tu od 20 lat i jeszcze nigdy…!",["Dziękuję, że jest Pan z nami – zaraz to załatwię","Ja pracuję od dwóch","W takim razie zna Pan już drogę do wyjścia"]]];
+["Wystawię wam jedną gwiazdkę w internecie!",["Szkoda – chętnie najpierw rozwiążę problem","Ma {Pk} prawo","Proszę pisać, chętnie poczytam"]],
+["Przychodzę tu od 20 lat i jeszcze nigdy…!",["Dziękuję, że jest {Pk} z nami – zaraz to załatwię","Ja pracuję od dwóch","W takim razie zna {Pk} już drogę do wyjścia"]]];
 const REG=["„Dziękujemy za cierpliwość, Państwa opinia jest dla nas ważna.”","„Zgodnie z procedurą proszę o chwilę cierpliwości.”","„Życzymy udanych zakupów. Zapraszamy ponownie.”"];
 const RADIO=["Ochrona: wózek bez nadzoru w alejce 14. Powtarzam: wózek. Bez odbioru.","Radiowęzeł: uprzejmie prosimy właściciela białego busa o… o czymkolwiek.","Ochrona: pan w kamizelce odblaskowej NIE jest naszym pracownikiem. Powtarzam: NIE jest.","Dział farb: klient chce „ten kolor, co u sąsiada”. Czy ktoś zna sąsiada?","Kierowniczka: przerwa zostanie przyznana w terminie późniejszym. Bliżej nieokreślonym.","Ochrona: obiekt „pani z fikusem” zmierza do wyjścia przez wejście. Obserwujemy.","Magazyn: wózek widłowy stoi na drodze ewakuacyjnej. Ewakuacja przełożona.","Radiowęzeł: zapraszamy na promocję gwoździ. Gwoździe, proszę Państwa.","Ochrona: kod żółty. Ktoś otworzył próbnik farby. Jest wszędzie.","Kierowniczka: kto wziął mój długopis? Pytam grzecznie. Na razie.","Ochrona: dziecko w wózku sklepowym prowadzi dziecko w wózku sklepowym. Odbiór.","Radiowęzeł: z przyczyn technicznych muzyka będzie grała dalej."];
 const ROT=["{n}, zmiana! Natychmiast na {z}, bo tam nikogo nie ma!","{n}, Krysia poszła na przerwę trzy godziny temu i nie wróciła. Przejmujesz {z}.","{n}, pół osoby na stanowisko to za mało. Lecisz na {z}, połówkę zostaw tutaj.","{n}, kolejka na {z} sięga działu łazienek. Biegiem!","{n}, grafik mówi, że cię nie ma, ale jesteś. Skoro jesteś – {z}!"];
-const REM=["Halo? Jest tam ktoś?","Ja nie mam całego dnia.","Długo jeszcze?","Pytałem o coś prostego…","No słucham, słucham…","W markecie obok już by odpowiedzieli.","Proszę się nie zastanawiać, tylko odpowiedzieć.","Czy ja mówię niewyraźnie?","Mam wrażenie, że rozmawiam ze ścianą.","Za moich czasów kasjer wiedział wszystko.","Pierwszy dzień w pracy, co?","Może zawołać kogoś, kto się zna?","Tik-tak, tik-tak.","{P} się zawiesił{a}, czy jak?","Wiedza tajemna, rozumiem."];
+const REM=["Halo? Jest tam ktoś?","Ja nie mam całego dnia.","Długo jeszcze?","Pytał{em} o coś prostego…","No słucham, słucham…","W markecie obok już by odpowiedzieli.","Proszę się nie zastanawiać, tylko odpowiedzieć.","Czy ja mówię niewyraźnie?","Mam wrażenie, że rozmawiam ze ścianą.","Za moich czasów kasjer wiedział wszystko.","Pierwszy dzień w pracy, co?","Może zawołać kogoś, kto się zna?","Tik-tak, tik-tak.","{P} się zawiesił{a}, czy jak?","Wiedza tajemna, rozumiem."];
 const REMB=["Ogłuchł{a} {P}?!","Nagrywam to telefonem!","Proszę mi tu nie milczeć!","Znam dyrektora regionalnego!","Śmiechu warte! I to ma być obsługa?","Ja płacę za tę ciszę?!","Mam czas. Dużo czasu. I mnóstwo gwiazdek do odjęcia."];
-const REMS=["No i co teraz? Znowu piszczy!","Proszę coś kliknąć, cokolwiek!","Ja chciałem tylko zapłacić za jedną śrubkę…","Miało być szybciej niż na zwykłej kasie!"];
+const REMS=["No i co teraz? Znowu piszczy!","Proszę coś kliknąć, cokolwiek!","Ja chciał{em} tylko zapłacić za jedną śrubkę…","Miało być szybciej niż na zwykłej kasie!"];
 const REMP=["Przecież mówię, jak płacę!","No, terminal, terminal…","Mam tak stać z kartą do jutra?","Halo, płacę! Pieniądze! Ktoś chce?"];
-const REMSC=["{P} to skanuje czy ogląda?","Tylko proszę nie upuścić.","Nie śpieszy się {P}, widzę.","Ja bym to szybciej zeskanował.","Widać, że to nie na akord."];
+const REMSC=["{P} to skanuje czy ogląda?","Tylko proszę nie upuścić.","Nie śpieszy się {P}, widzę.","Ja bym to szybciej zeskanowa{ła}.","Widać, że to nie na akord."];
+const cfill=(t,c)=>{const k=c&&c.g==='K';return fill(String(t).replace(/\{em\}/g,k?'am':'em').replace(/\{ła\}/g,k?'ła':'ł').replace(/\{sam\}/g,k?'Sama':'Sam').replace(/\{doszedł\}/g,k?'Doszłam':'Doszedłem').replace(/\{żona\}/g,k?'Mąż':'Żona').replace(/\{Pk\}/g,k?'Pani':'Pan'))};
 const fill=t=>t.replace(/\{P\}/g,P.g==='K'?'Pani':'Pan').replace(/\{a\}/g,P.g==='K'?'a':'');
 const PROB={waga:["Nieoczekiwany przedmiot w strefie pakowania","Zatwierdź na wadze"],ufo:["Klient patrzy na skaner jak na statek kosmiczny","Pokaż, gdzie jest kod kreskowy"],kod:["Śruby luzem – brak kodu","Wpisz kod z naklejki wagi"],karta:["Klient przykłada telefon do ekranu zamiast do terminala","Pokaż terminal płatniczy"],thief:["Pół koszyka „zapomniane”","„Chyba coś się nie zeskanowało – pomogę”"]};
 const PROBW=["Zrestartuj klienta","Udawaj, że nie widzisz","Zawołaj kierowniczkę przez cały sklep","Uderz w ekran z wyczuciem"];
@@ -369,7 +395,9 @@ function cust(c,angry){
   const brows=a?'<path d="M28 34l8 3M52 34l-8 3" stroke="#222" stroke-width="2.4"/>':'';
   const mouth=a?'<path d="M33 50q7-6 14 0" stroke="#5a2a1a" stroke-width="2.5" fill="#7a2a1a"/>':c.type==='ret'?'<path d="M34 48h12" stroke="#5a2a1a" stroke-width="2"/>':'<path d="M34 47q6 4 12 0" stroke="#5a2a1a" stroke-width="2" fill="none"/>';
   const cap=c.cap?`<path d="M22 28q0-16 18-16t18 16z" fill="${c.cap}"/><rect x="40" y="24" width="24" height="5" rx="2" fill="${c.cap}"/>`:`<path d="M23 34q-2-21 17-21t17 21q-5-11-17-10t-17 10z" fill="${c.hair}"/>`;
-  return `<svg viewBox="0 0 80 110" aria-hidden="true"><rect x="12" y="62" width="56" height="48" rx="16" fill="${c.shirt}"/><rect x="34" y="54" width="12" height="12" fill="${c.skin}"/><circle cx="40" cy="40" r="18" fill="${face}" stroke="#00000033" stroke-width="2"/>${cap}<circle cx="33" cy="40" r="2.2" fill="#222"/><circle cx="47" cy="40" r="2.2" fill="#222"/>${brows}${mouth}${c.type==='ret'?'<rect x="54" y="70" width="20" height="18" rx="3" fill="#c79a5b" stroke="#7a5a2c" stroke-width="2"/>':''}</svg>`;
+  const back=c.g==='K'?`<path d="M19 42q-3-28 21-28t21 28v20q-6 5-11 0V40H30v22q-5 5-11 0z" fill="${c.hair}"/>`:'';
+  const capK=c.g==='K'&&!c.cap?`<path d="M21 38q0-24 19-24t19 24q-7-13-19-13t-19 13z" fill="${c.hair}"/>`:'';
+  return `<svg viewBox="0 0 80 110" aria-hidden="true">${back}<rect x="12" y="62" width="56" height="48" rx="16" fill="${c.shirt}"/><rect x="34" y="54" width="12" height="12" fill="${c.skin}"/><circle cx="40" cy="40" r="18" fill="${face}" stroke="#00000033" stroke-width="2"/>${c.g==='K'&&!c.cap?capK:cap}<circle cx="33" cy="40" r="2.2" fill="#222"/><circle cx="47" cy="40" r="2.2" fill="#222"/>${brows}${mouth}${c.type==='ret'?'<rect x="54" y="70" width="20" height="18" rx="3" fill="#c79a5b" stroke="#7a5a2c" stroke-width="2"/>':''}</svg>`;
 }
 const walkie=`<svg class="walkie" viewBox="0 0 64 96" aria-hidden="true"><rect x="40" y="2" width="6" height="22" rx="3" fill="#333"/><rect x="10" y="20" width="44" height="72" rx="10" fill="#222" stroke="#ffcf33" stroke-width="3"/><rect x="17" y="28" width="30" height="16" rx="3" fill="#7fd36b"/><g fill="#555">${[0,1,2,3,4].map(i=>`<rect x="18" y="${52+i*6}" width="28" height="3" rx="1.5"/>`).join('')}</g></svg>`;
 
@@ -397,15 +425,31 @@ function deco(z){
 }
 
 /* ---------- voice ---------- */
-const TTS={on:true,ok:'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window,v:null};
-function pickVoice(){try{const vs=speechSynthesis.getVoices();TTS.v=vs.find(v=>/^pl/i.test(v.lang))||null}catch(e){}}
+const TTS={on:true,ok:'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window,v:null,m:[],f:[]};
+function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^pl/i.test(v.lang));
+  const male=/krzysztof|adam|marek|jacek|\bjan\b|andrzej|piotr|tomasz|pawe|micha|wojciech|kamil|male\b|mężczyzna|bmg|jmm|-x-plh/i;
+  TTS.m=vs.filter(v=>male.test(v.name+' '+v.voiceURI));TTS.f=vs.filter(v=>!TTS.m.includes(v));
+  TTS.f.sort((a,b)=>(b.localService?1:0)-(a.localService?1:0));TTS.v=TTS.f[0]||TTS.m[0]||null}catch(e){}}
 if(TTS.ok){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}}
-const VO={kier:[1.15,1.12],ochr:[.6,1.18],rad:[1,.95],mag:[.85,1.15],klient:[1,1.08],boss:[.55,1.22]};
-function speak(t,who,prio,pitch){
+/* kazda rola: [glos, wysokosc, tempo] */
+function voiceFor(who,c){
+  const F=TTS.f,M=TTS.m,any=TTS.v;
+  if(who==='ochr')return [M[0]||any,0.01,.86];
+  if(who==='mag')return [M[1]||M[0]||any,M.length?.55:.3,1.05];
+  if(who==='kier')return [F[0]||any,1.4,1.16];
+  if(who==='rad')return [F[1]||F[0]||any,.95,.9];
+  const g=c&&c.g||'M',vi=c&&c.vi||0,boss=who==='boss'||(c&&c.type==='boss');
+  let v,pitch=c&&c.pitch||1,rate=boss?1.24:1.04;
+  if(g==='M'){if(M.length){v=M[vi%M.length]}else{v=any;pitch=Math.min(pitch,.6)-.15}}
+  else{v=F.length>1?F[1+vi%(F.length-1)]:any;if(F.length<=1)pitch=Math.min(pitch,1.08);rate=boss?1.22:1}
+  if(boss)pitch=Math.max(0.01,pitch-.25);
+  return [v,pitch,rate];
+}
+function speak(t,who,prio,c){
   if(!TTS.on||!TTS.ok||!t)return;
   try{const ss=speechSynthesis;if(prio)ss.cancel();else if(ss.pending)return;
-    const u=new SpeechSynthesisUtterance(String(t).replace(/[„”"…]/g,' ').replace(/BLIK/g,'blik'));u.lang='pl-PL';if(TTS.v)u.voice=TTS.v;
-    const v=VO[who]||[1,1.05];u.pitch=pitch||v[0];u.rate=v[1];ss.speak(u)}catch(e){}
+    const u=new SpeechSynthesisUtterance(String(t).replace(/[„”"…]/g,' ').replace(/BLIK/g,'blik'));u.lang='pl-PL';
+    const [v,pi,ra]=voiceFor(who,c);if(v)u.voice=v;u.pitch=Math.max(0,Math.min(2,pi));u.rate=ra;ss.speak(u)}catch(e){}
 }
 function hush(){try{TTS.ok&&speechSynthesis.cancel()}catch(e){}}
 const ICO_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>',ICO_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6"/></svg>';
@@ -427,10 +471,11 @@ const mul=()=>P.o==='polar'?{cold:.5,legs:1.1,walk:1}:{cold:1,legs:.82,walk:.7};
 function mkCust(type){
   const z=S.zone,n=z==='bud'?RI(1,3):RI(2,5),pool=ITEMS[z]||ITEMS.kasy;
   const items=[];for(let i=0;i<n;i++){const t=pick(pool);items.push({e:t[0],n:t[1],need:t[2],left:t[2]})}
-  return {type:type||((S.we&&Math.random()<.28)?'boss':'n'),skin:pick(SK),hair:pick(HR),shirt:pick(SH),cap:Math.random()<.25?pick(['#c0392b','#2c3e50','#e67e22']):null,pitch:R(.75,1.35),items,wait:0,atT:0,phase:'new',say:'',want:pick(['Karta','Gotówka','BLIK'])};
+  const g=Math.random()<.45?'K':'M';
+  return {g,vi:RI(0,9),pitch:g==='K'?R(.95,1.2):R(.55,.85),type:type||((S.we&&Math.random()<.28)?'boss':'n'),skin:pick(SK),hair:pick(HR),shirt:pick(SH),cap:Math.random()<.25?pick(['#c0392b','#2c3e50','#e67e22']):null,items,wait:0,atT:0,phase:'new',say:'',want:pick(['Karta','Gotówka','BLIK'])};
 }
 function newGame(){
-  S={t:0,len:192,zone:'ogrod',pat:100,legs:0,warm:100,score:0,queue:[],cur:null,sheet:null,reg:0,trans:0,next:null,nextSpawn:.6,nextRot:R(28,40),nextRadio:R(4,8),gate:{st:'shut',t:R(6,10)},stations:[],pos:1,walk:null,boom:[],we:P.we,paused:false,dirty:true,over:false,
+  S={pend:null,tr:null,t:0,len:192,zone:'ogrod',pat:100,legs:0,warm:100,score:0,queue:[],cur:null,sheet:null,reg:0,trans:0,next:null,nextSpawn:.6,nextRot:R(28,40),nextRadio:R(4,8),gate:{st:'shut',t:R(6,10)},stations:[],pos:1,walk:null,boom:[],we:P.we,paused:false,dirty:true,over:false,
     st:{served:0,steps:0,gate:0,caught:0,stolen:0,boom:0,boss:0,regul:0,rot:0,minWarm:100,wrong:0,ans:0,heavy:0,probs:0}};
   initZone();
 }
@@ -451,14 +496,38 @@ function addPat(d){S.pat=Math.max(0,Math.min(100,S.pat+d));if(d<0){$('#stage').c
 function addScore(d,e){S.score=Math.max(0,S.score+d);if(d)popAt(e,(d>0?'+':'')+d,d>0?'#1b8a4a':'#c0392b')}
 
 /* ---------- rotation & regulki ---------- */
+const ZX={ogrod:13,kasy:38,samo:62,bud:85};
+function busy(){return S.zone==='samo'?!!(S.sheet||S.walk):!!S.cur}
 function rotate(reason){
-  const opts=Object.keys(ZN).filter(z=>z!==S.zone),nz=pick(opts);
+  if(S.pend)return;
+  const nz=pick(Object.keys(ZN).filter(z=>z!==S.zone));
   const txt=(reason||pick(ROT)).replace('{n}',P.name).replace('{z}',ZN[nz].to);
-  S.next=nz;S.trans=2.6;S.sheet=null;sfx.radio();buzz([60,40,60]);
-  $('#bbox').innerHTML=walkie+'<h3>Krótkofalówka</h3><p></p>';$('#bbox p').textContent='Kierowniczka: '+txt;setTimeout(()=>speak(txt,'kier',true),380);
-  $('#banner').classList.add('on');
+  S.pend={to:nz,txt};buzz([60,40,60]);
+  radio('Kierowniczka: '+txt+(busy()?' Najpierw dokończ klienta.':''),true,true);S.dirty=true;
 }
-function doSwitch(){S.zone=S.next;S.st.rot++;S.st.steps+=RI(90,180);S.legs=Math.min(100,S.legs+3);S.nextRot=R(30,44);$('#banner').classList.remove('on');initZone();
+function startTrans(){
+  const tr=S.pend;S.pend=null;S.sheet=null;S.walk=null;S.trans=6.4;S.tr={from:S.zone,to:tr.to,txt:tr.txt,sw:false,steps:RI(90,180)};
+  const sg={ogrod:['OGRÓD','#1f5f35'],kasy:['KASY','#14315c'],samo:['SAMOOBSŁUGA','#14315c'],bud:['BUDOWLANKA','#24292f']};
+  const shelves=Array.from({length:10},(_,i)=>`<rect x="${i*41+2}" y="34" width="37" height="64" fill="#b7bfc8"/>${[0,1,2].map(r=>`<rect x="${i*41+2}" y="${52+r*20}" width="37" height="3" fill="#8b949e"/>${[0,1,2].map(k=>`<rect x="${i*41+5+k*11}" y="${40+r*20}" width="9" height="12" fill="${['#e8893a','#3d6b4f','#2c6fd1','#c0392b','#d8b88a','#6b4c8a'][(i+r+k*2)%6]}"/>`).join('')}`).join('')}`).join('');
+  const props={ogrod:`<div class="prop" style="left:13%">${plantSVG('#5aa54b','#c8683a')}</div>`,kasy:`<div class="prop" style="left:38%"><div class="kz"></div></div>`,samo:`<div class="prop" style="left:62%"><div class="ki"><i></i><i></i></div></div>`,bud:`<div class="prop" style="left:85%">${bagsSVG()}</div>`};
+  $('#wscene').innerHTML=`<div class="hall"><svg viewBox="0 0 410 300" preserveAspectRatio="none" aria-hidden="true"><rect width="410" height="110" fill="#cfd6de"/>${shelves}<rect y="104" width="410" height="196" fill="#e3e6ea"/>${[0,1,2,3,4,5].map(i=>`<path d="M${i*82} 104L${i*82-60+i*24} 300" stroke="#cfd5dc" stroke-width="2"/>`).join('')}<path d="M0 160h410M0 225h410" stroke="#d3d8de" stroke-width="2"/><path d="M0 268h410" stroke="#ffcf33" stroke-width="5" stroke-dasharray="18 12"/></svg>
+    ${Object.keys(ZX).map(z=>`<div class="dsign${z===tr.to?' hi':''}" style="left:${ZX[z]}%;background:${sg[z][1]}">${sg[z][0]}</div>`).join('')}${Object.values(props).join('')}
+    <div class="walker${ZX[tr.to]<ZX[S.zone]?' flip':''}" id="walker" style="left:${ZX[S.zone]}%"><div class="bob">${avatar(P.g,P.o,'ok')}</div></div></div>
+    <div class="wtxt"><h3></h3><p></p><small>Chwila oddechu · cierpliwość się odnawia</small></div>`;
+  $('#wscene h3').textContent='Idziesz na: '+ZN[tr.to].l;$('#wscene p').textContent='Kierowniczka: '+tr.txt;
+}
+function transTick(dt){
+  const T=6.4,e=T-S.trans,tr=S.tr,dim=$('#dim');
+  S.trans-=dt;
+  const op=e<.7?e/.7:e<1.2?1-(e-.7)/.5:e<4.9?0:e<5.6?(e-4.9)/.7:Math.max(0,1-(e-5.6)/.8);
+  dim.style.opacity=op.toFixed(2);
+  if(e>=.7&&e<5.6)$('#wscene').classList.add('on');
+  if(e>=1&&e<4.9){S.pat=Math.min(100,S.pat+dt*3);S.st.steps+=dt*tr.steps/3.9;
+    const k=Math.min(1,(e-1)/3.6),x=ZX[tr.from]+(ZX[tr.to]-ZX[tr.from])*k,w=$('#walker');if(w)w.style.left=x+'%'}
+  if(e>=5.6&&!tr.sw){tr.sw=true;$('#wscene').classList.remove('on');doSwitch()}
+  if(S.trans<=0){S.trans=0;dim.style.opacity=0}
+}
+function doSwitch(){S.zone=S.tr.to;S.st.rot++;S.legs=Math.min(100,S.legs+3);S.nextRot=R(30,44);initZone();renderStage();
   $('#rtxt').textContent='Słuchawka: '+P.name+' melduje się na stanowisku: '+ZN[S.zone].l+'.';}
 function startReg(){S.reg=8;S.st.regul++;$('#regtag').classList.add('on');buzz(200);radio('Kierowniczka: '+P.name+', słyszę, że już mówisz regułkami…',true,true);S.sheet&&(S.dirty=true)}
 
@@ -474,18 +543,20 @@ function bossRound(c){
   const l=pick(BOSS),order=shuf([0,1,2]);
   openSheet({who:'KLIENT ROSZCZENIOWY · sobotni boss',q:l[0],opts:order.map(i=>({t:l[1][i],ang:[-40,-15,20][i],p:[0,-3,-10][i],s:[20,6,0][i]})),kind:'boss'});
 }
-function openSheet(o){o.age=0;o.nr=o.kind==='samo'?3:4.5;o.lim=o.kind==='boss'?11:o.kind==='samo'?0:13;S.sheet=o;S.dirty=true;
-  const c=S.cur;speak(o.q,o.kind==='boss'?'boss':'klient',false,o.kind==='samo'?null:c&&c.pitch)}
-function say(c,t){c.say=t;speak(t,c.type==='boss'?'boss':'klient',false,c.pitch)}
+function sheetCust(o){return o.kind==='samo'?(S.stations[o.st]&&S.stations[o.st].c):S.cur}
+function openSheet(o){o.age=0;o.nr=o.kind==='samo'?3:4.5;o.lim=o.kind==='boss'?11:o.kind==='samo'?0:13;
+  const c=sheetCust(o);if(o.kind!=='samo'){o.q=cfill(o.q,c);o.opts.forEach(x=>x.t=cfill(x.t,c))}
+  S.sheet=o;S.dirty=true;speak(o.q,o.kind==='boss'?'boss':'klient',false,c)}
+function say(c,t){t=cfill(t,c);c.say=t;speak(t,c.type==='boss'?'boss':'klient',false,c)}
 function sheetTick(dt){
   const sh=S.sheet;if(!sh)return;sh.age+=dt;
   if(sh.age>=sh.nr){sh.nr+=sh.kind==='boss'?2.6:3.2;
-    sh.rem=fill(pick(sh.kind==='boss'?REMB:sh.kind==='samo'?REMS:REM));addPat(sh.kind==='boss'?-5:-3);
-    speak(sh.rem,sh.kind==='boss'?'boss':'klient',false,S.cur&&sh.kind!=='samo'?S.cur.pitch:1.2);S.dirty=true}
+    sh.rem=cfill(pick(sh.kind==='boss'?REMB:sh.kind==='samo'?REMS:REM));addPat(sh.kind==='boss'?-5:-3);
+    speak(sh.rem,sh.kind==='boss'?'boss':'klient',false,sheetCust(sh));S.dirty=true}
   if(sh.lim&&sh.age>=sh.lim){const c=S.cur;S.st.wrong++;sfx.bad();
     if(!c){S.sheet=null;return}
     if(sh.kind==='boss'){c.anger=Math.min(100,c.anger+20);addPat(-6);bossRound(c);S.sheet.rem='Milczenie to też odpowiedź! SKANDAL!';return}
-    addPat(-8);S.sheet=null;say(c,sh.kind==='ret'?'Nie to nie! Idę do Punktu Obsługi i opowiem, jak tu traktują ludzi!':'Dobra, nieważne. Sam sprawdzę w internecie, skoro nikt tu nic nie wie.');
+    addPat(-8);S.sheet=null;say(c,sh.kind==='ret'?'Nie to nie! Idę do Punktu Obsługi i opowiem, jak tu traktują ludzi!':'Dobra, nieważne. {sam} sprawdzę w internecie, skoro nikt tu nic nie wie.');
     if(sh.kind==='ret'){S.st.boom++;S.cur=null}else c.phase='scan';S.dirty=true}
 }
 function answer(i,e){
@@ -517,9 +588,9 @@ function tapItem(i,e){
 }
 function pay(m,e){
   const c=S.cur;if(!c||c.phase!=='pay')return;
-  if(m!==c.want){addPat(-5);S.st.wrong++;sfx.bad();say(c,`Mówiłem wyraźnie: ${c.want}!`);S.dirty=true;return}
+  if(m!==c.want){addPat(-5);S.st.wrong++;sfx.bad();say(c,`Mówił{em} wyraźnie: ${c.want}!`);S.dirty=true;return}
   S.st.served++;sfx.ok();addScore(c.items.length*8+Math.max(0,Math.round(25-c.atT)),e);
-  if(Math.random()<(S.we?.24:.17)){S.boom.push({c:{...c,type:'ret',reason:pick(BOOM)},t:R(4,8),t0:S.t})}
+  if(Math.random()<(S.we?.24:.17)){S.boom.push({c:{...c,type:'ret',reason:cfill(pick(BOOM),c)},t:R(4,8),t0:S.t})}
   S.cur=null;S.dirty=true;
 }
 function counterUpdate(dt){
@@ -529,10 +600,10 @@ function counterUpdate(dt){
   S.queue.forEach(c=>c.wait+=dt);
   const q=S.queue.length;addPat(-dt*Math.max(0,q-3)*.55);
   if(!q&&!S.cur)S.pat=Math.min(100,S.pat+dt*.6);
-  if(!S.cur&&q){S.cur=S.queue.shift();startCust(S.cur);S.dirty=true}
+  if(!S.cur&&q&&!S.pend){S.cur=S.queue.shift();startCust(S.cur);S.dirty=true}
   if(S.cur){const c=S.cur;c.atT+=dt;if(S.sheet&&S.sheet.kind==='boss')addPat(-dt*1.3);
     if(!S.sheet&&(c.phase==='pay'||c.phase==='scan')){if(c.lp!==c.phase){c.lp=c.phase;c.idle=0;c.nr=c.phase==='pay'?4:11}
-      c.idle+=dt;if(c.idle>=c.nr){c.nr+=c.phase==='pay'?3.5:6;addPat(c.phase==='pay'?-3:-1.5);say(c,fill(pick(c.phase==='pay'?REMP:REMSC)));S.dirty=true}}}
+      c.idle+=dt;if(c.idle>=c.nr){c.nr+=c.phase==='pay'?3.5:6;addPat(c.phase==='pay'?-3:-1.5);say(c,pick(c.phase==='pay'?REMP:REMSC));S.dirty=true}}}
   if(S.zone==='bud'){const g=S.gate;g.t-=dt;
     if(g.t<=0){if(g.st==='shut'){g.st='warn';g.t=1.8}else if(g.st==='warn'){g.st='open';g.t=R(4,6);S.st.gate++;sfx.gate();buzz(120);radio('Magazyn: otwieramy bramę, wjeżdża paleta. Trzymajcie czapki.')}else{g.st='shut';g.t=R(9,16)}S.dirty=true}}
 }
@@ -556,7 +627,7 @@ function samoUpdate(dt){
   if(S.walk){S.walk.t-=dt;if(S.walk.t<=0){const i=S.walk.i;S.walk=null;openSamo(i)}}
 }
 function tapStation(i){
-  const s=S.stations[i];if(!s||!s.c||!s.prob||S.walk)return;
+  const s=S.stations[i];if(!s||!s.c||!s.prob||S.walk||S.pend)return;
   const c0=S.pos%3,r0=Math.floor(S.pos/3),c1=i%3,r1=Math.floor(i/3),d=Math.abs(c0-c1)+Math.abs(r0-r1);
   S.pos=i;S.st.steps+=d*14+3;S.legs=Math.min(100,S.legs+d*.7*mul().legs);
   if(d===0)openSamo(i);else{S.walk={i,t:d*.4*mul().walk};S.sheet=null}
@@ -579,7 +650,7 @@ function renderStage(){
   S.dirty=false;const z=S.zone;
   stage.className='stage '+z+(z==='bud'&&S.gate.st==='open'?' cold':'');
   if(stage.dataset.z!==z){stage.dataset.z=z;stage.innerHTML=`<div class="deco">${deco(z)}</div><div class="sin" id="sin"></div>`}
-  let h=`<div class="sign">${esc(ZN[z].s)}</div>`;
+  let h=`<div class="sign">${esc(ZN[z].s)}</div>`+(S.pend?`<div class="pend">${busy()?'Dokończ klienta, potem':'Teraz'} idziesz na: ${esc(ZN[S.pend.to].l)}</div>`:'');
   if(z==='samo'){
     h+='<div class="grid6">'+S.stations.map((s,i)=>{
       const pr=s.prob,cls=pr?(pr.type==='thief'?'st thief':'st prob'):'st';
@@ -618,7 +689,8 @@ function renderHUD(){
 
 /* ---------- loop ---------- */
 function update(dt){
-  if(S.trans>0){S.trans-=dt;if(S.trans<=0)doSwitch();return}
+  if(S.trans>0){transTick(dt);return}
+  if(S.pend&&!busy()){startTrans();return}
   S.t+=dt;if(S.t>=S.len){endShift();return}
   const m=mul(),z=S.zone;
   S.st.steps+=dt*(z==='samo'?.5:1.3);
@@ -628,10 +700,10 @@ function update(dt){
   S.st.minWarm=Math.min(S.st.minWarm,S.warm);
   S.nextRadio-=dt;if(S.nextRadio<=0){radio(pick(RADIO));S.nextRadio=R(9,15)}
   if(radioHot>0){radioHot-=dt;if(radioHot<=0)$('#radio').classList.remove('hot')}
-  if(S.reg>0){S.reg-=dt;if(S.reg<=0){$('#regtag').classList.remove('on');S.pat=55;rotate('{n}, słyszę, że już mówisz regułkami. Zmiana stanowiska – {z}, i to już!');return}}
+  if(S.reg>0){S.reg-=dt;if(S.reg<=0){$('#regtag').classList.remove('on');S.pat=55;S.pend=null;rotate('{n}, słyszę, że już mówisz regułkami. Zmiana stanowiska – {z}, i to już!')}}
   else if(S.pat<=0)startReg();
   sheetTick(dt);if(S.over||S.trans>0)return;
-  S.nextRot-=dt;if(S.nextRot<=0&&!(S.sheet&&S.sheet.kind==='boss')){rotate();return}
+  if(!S.pend){S.nextRot-=dt;if(S.nextRot<=0)rotate()}
   if(z==='samo'){samoUpdate(dt);S.acc=(S.acc||0)+dt;if(S.acc>.25){S.acc=0;S.dirty=true}}else{counterUpdate(dt);S.acc=(S.acc||0)+dt;if(S.acc>1){S.acc=0;S.dirty=true}}
 }
 function frame(ts){
@@ -653,7 +725,7 @@ stage.addEventListener('pointerdown',e=>{
 $('#warmB').addEventListener('pointerdown',e=>{e.preventDefault();if(!S||S.paused)return;S.warm=Math.min(100,S.warm+5);tone(300,.08,'sine',.05);popAt(e,'hhhh','#3b8bff')});
 function setPause(p){if(!S||S.over)return;S.paused=p;if(p)hush();$('#pauseB').textContent=p?'Wznów':'Pauza';
   if(p){$('#bbox').innerHTML='<h3>Przerwa</h3><p>Nieprzyznana, ale wzięta. Kierowniczka udaje, że nie widzi.</p><button class="go" type="button" id="resB">Wracam na stanowisko</button>';$('#banner').classList.add('on');$('#resB').onclick=()=>setPause(false)}
-  else if(S.trans<=0)$('#banner').classList.remove('on');}
+  else $('#banner').classList.remove('on');}
 $('#pauseB').onclick=()=>setPause(!S.paused);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&!S.over&&!S.paused)setPause(true)});
 
@@ -671,7 +743,7 @@ function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.to
 $('#setup').addEventListener('submit',e=>{e.preventDefault();
   const n=$('#nm').value.trim().slice(0,18);if(!n){$('#nm').focus();return}P.name=n;
   try{localStorage.setItem('kasjer-p',JSON.stringify({name:n,g:P.g,o:P.o}))}catch(e){}
-  audio();stage.dataset.z='';newGame();renderHUD.m=null;show('game');$('#banner').classList.remove('on');$('#regtag').classList.remove('on');
+  audio();stage.dataset.z='';newGame();renderHUD.m=null;show('game');$('#banner').classList.remove('on');$('#wscene').classList.remove('on');$('#dim').style.opacity=0;$('#regtag').classList.remove('on');
   hush();radio('Kierowniczka: '+n+', zaczynasz na ogrodzie. Nie przyzwyczajaj się.',false,true);
   cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(frame);
 });
@@ -680,7 +752,7 @@ $('#setup').addEventListener('submit',e=>{e.preventDefault();
 let lastSummary='';
 function grade(s){return s<300?'Kwalifikuje się do rozmowy dyscyplinującej':s<700?'Zgodnie z oczekiwaniami (minimalnymi)':s<1200?'Pracownik miesiąca – bez premii':'Legenda działu. Premia: uścisk dłoni'}
 function endShift(){
-  S.over=true;cancelAnimationFrame(raf);hush();setTimeout(()=>speak('Koniec zmiany. Ocena kierowniczki: '+grade(S.score)+'.','kier',true),300);$('#banner').classList.remove('on');$('#regtag').classList.remove('on');
+  S.over=true;cancelAnimationFrame(raf);$('#wscene').classList.remove('on');$('#dim').style.opacity=0;hush();setTimeout(()=>speak('Koniec zmiany. Ocena kierowniczki: '+grade(S.score)+'.','kier',true),300);$('#banner').classList.remove('on');$('#regtag').classList.remove('on');
   const st=S.st,legs=Math.max(1,Math.ceil(S.legs/10)),tmin=Math.round(4+st.minWarm*.18);
   const d=new Date(),ds=d.getDate()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear();
   const rows=[['Obsłużeni klienci',st.served],['Przebyte kroki',Math.round(st.steps).toLocaleString('pl-PL')],['Przerzucenia między działami',st.rot],['Otwarcia bramy na budowlance',st.gate],['Najniższa odczuwalna temperatura',tmin+'°C'],['Ból nóg (skala urzędowa)',legs+'/10'],['Dźwignięte ciężkie towary',st.heavy],['Klienci, którzy „zapomnieli” zeskanować – wykryci',st.caught],['…oraz ci, którzy wyszli z łupem',st.stolen],['Zwroty w trybie bumerangu',st.boom],['Pokonani klienci roszczeniowi',st.boss],['Przypadki „paskowego uśmiechu fachowca”',st.regul],['Odpowiedzi nietrafione / pyskówki',st.wrong]];
