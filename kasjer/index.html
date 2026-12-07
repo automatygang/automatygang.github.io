@@ -330,13 +330,24 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 
 const ZN={kasy:{l:'Kasy główne',to:'kasy główne',s:'KASY · STANOWISKO 4'},samo:{l:'Samoobsługa',to:'samoobsługę',s:'KASY SAMOOBSŁUGOWE'},ogrod:{l:'Dział ogrodniczy',to:'ogród',s:'DZIAŁ OGRODNICZY / OGRÓD'},bud:{l:'Budowlanka',to:'budowlankę',s:'DZIAŁ BUDOWLANY / MATERIAŁY'}};
 const ITEMS={
-kasy:[['🔨','Młotek',1],['🪛','Śrubokręt',1],['🔩','Śruby',1],['💡','Żarówka',1],['🪚','Piła',1],['🧤','Rękawice',1],['🔌','Przedłużacz',1],['🪣','Farba 10 l',3],['🧰','Skrzynka',2],['🚿','Słuchawka',1],['🔦','Latarka',1],['🪜','Drabina',3],['🧽','Gąbki',1],['🔋','Baterie',1]],
-samo:[['🔨','Młotek',1],['🪛','Śrubokręt',1],['💡','Żarówka',1],['🧤','Rękawice',1],['🔋','Baterie',1],['🔦','Latarka',1],['🧽','Gąbki',1],['🔌','Przedłużacz',1],['🌱','Rozsada',1],['🧪','Nawóz',1],['✂️','Sekator',1],['🔩','Kotwy',1],['🪚','Piła',1],['📏','Miarka',1],['🧴','Silikon',1],['🖌️','Pędzel',1],['🪤','Pułapka na myszy',1],['🔑','Kłódka',1]],
- ogrod:[['🪴','Monstera',1],['🌵','Kaktus',1],['🌷','Tulipany',1],['🌱','Rozsada',1],['🌻','Słonecznik',1],['🏺','Donica',2],['🧪','Nawóz',1],['🟫','Ziemia 50 l',3],['💧','Konewka',1],['🌿','Paproć',1],['✂️','Sekator',1],['🌸','Storczyk',1]],
-bud:[['🧱','Cegły',4],['🪨','Cement 25 kg',4],['🪵','Deski',3],['🔩','Kotwy',1],['📏','Poziomica',1],['🪣','Klej do płytek',4],['🪟','Okno dachowe',3],['🔧','Klucz',1],['⛓️','Łańcuch',2],['🧯','Gaśnica',2],['🏗️','Rusztowanie',5]]};
+kasy:[['🔨','Młotek',1],['🪛','Śrubokręt',1],['🔩','Śruby',1],['💡','Żarówka',1],['🪚','Piła',1],['🧤','Rękawice',1],['🔌','Przedłużacz',1],['🪣','Farba 10 l',3],['🧰','Skrzynka',2],['🚿','Słuchawka',1],['🔦','Latarka',1],['🪜','Drabina',3],['🧽','Gąbki',1],['🔋','Baterie',1],['🚪','Klamka',1],['🪞','Lustro',2],['🚽','Deska sedesowa',2],['🧹','Miotła',1],['🖌️','Pędzel',1],['🔒','Kłódka',1],['🪝','Haczyki',1],['🛁','Syfon',1],['🔧','Klucz nastawny',1],['📦','Organizer',1],['🧲','Magnes',1],['🎄','Lampki choinkowe',1],['🧻','Ręczniki papierowe',1],['🪟','Firanka',1],['🛋️','Pokrowiec',2],['⏰','Zegar',1]],
+samo:[['🔨','Młotek',1],['🪛','Śrubokręt',1],['💡','Żarówka',1],['🧤','Rękawice',1],['🔋','Baterie',1],['🔦','Latarka',1],['🧽','Gąbki',1],['🔌','Przedłużacz',1],['🌱','Rozsada',1],['🧪','Nawóz',1],['✂️','Sekator',1],['🔩','Kotwy',1],['🪚','Piła',1],['📏','Miarka',1],['🧴','Silikon',1],['🖌️','Pędzel',1],['🪤','Pułapka na myszy',1],['🔑','Kłódka',1],['🎄','Lampki choinkowe',1],['🕯️','Świeczki',1],['🖼️','Ramka',1],['🧷','Taśma malarska',1],['🪴','Doniczka',1],['🧯','Gaśnica',1]],
+ ogrod:[['🪴','Monstera',1],['🌵','Kaktus',1],['🌷','Tulipany',1],['🌱','Rozsada',1],['🌻','Słonecznik',1],['🏺','Donica',2],['🧪','Nawóz',1],['🟫','Ziemia 50 l',3],['💧','Konewka',1],['🌿','Paproć',1],['✂️','Sekator',1],['🌸','Storczyk',1],['🌳','Tuja',3],['🪵','Kora 80 l',3],['🗿','Krasnal ogrodowy',2],['🏠','Budka dla ptaków',1],['🌾','Nasiona trawy',1],['🍅','Sadzonki pomidorów',1],['🪨','Kamień ozdobny',3],['⛲','Fontanna',4],['🌹','Róża',1],['🐛','Środek na mszyce',1],['🐍','Wąż ogrodowy',2],['🏮','Lampion solarny',1],['🥕','Nasiona marchwi',1],['🧑‍🌾','Kapelusz ogrodnika',1],['🌲','Choinka w donicy',3]],
+bud:[['🧱','Cegły',4],['🪨','Cement 25 kg',4],['🪵','Deski',3],['🔩','Kotwy',1],['📏','Poziomica',1],['🪣','Klej do płytek',4],['🪟','Okno dachowe',3],['🔧','Klucz',1],['⛓️','Łańcuch',2],['🧯','Gaśnica',2],['🏗️','Rusztowanie',5],['🧴','Pianka montażowa',1],['🦯','Pręty zbrojeniowe',4],['🟫','Płyta OSB',4],['⬜','Płyta g-k',4],['🔳','Płytki 1 m²',3],['🪣','Gładź 20 kg',4],['🏖️','Piasek 25 kg',4],['🪛','Wkrętarka',1],['🦺','Kamizelka',1],['⛑️','Kask',1],['🪜','Drabina 3 m',3],['🧱','Bloczki',4],['🛢️','Grunt 10 l',3],['🔗','Siatka zbrojeniowa',2]]};
 
 const Q={
 kasy:[
+["Czy ta wiertarka wierci też w niedzielę?",[["Wierci codziennie, tylko sąsiedzi w niedzielę mają inne zdanie",1,15,"Hahaha, to biorę!"],["Tylko po mszy, ma wbudowany zegar",0,10,"Serio?!"],["Proszę przeczytać instrukcję",-5,2,"Nie po to tu przyszedł{em}!"]]],
+["Mogę przetestować młotek na czymś tutaj?",[["Na palecie z deskami, pod moim okiem",1,15,"Super!"],["Na kierowniczce, ale ona szybko biega",0,10,"Hehe…"],["Na sobie, proszę bardzo",-6,2,"Bezczelność!"]]],
+["Czy ta żarówka jest energooszczędna? Bo ja chcę, żeby oszczędzała mnie.",[["Oszczędza prąd – nerwy trzeba oszczędzać samemu",1,15,"Mądre słowa."],["Tylko kiedy jest wyłączona",0,10,"No to oszczędzam od dziś!"],["Żarówka to nie terapeuta",-5,3,"Ale niemiła obsługa!"]]],
+["Który kolor kabla jest najszybszy?",[["Wszystkie przewodzą tak samo szybko",1,15,"Aha! A myślał{em}…"],["Czerwony, jak w wyścigówkach",0,10,"Biorę czerwony!"],["Ten, którym się {Pk} nie porazi",-4,5,"Grozi mi {P}?!"]]],
+["Czy ten wkręt pasuje do mojej ściany? Mam ją w telefonie.",[["Proszę pokazać zdjęcie – dobierzemy kołek",1,16,"O, proszę bardzo!"],["Do ściany w telefonie pasuje wkręt w telefonie",0,9,"…Że co?"],["Nie jestem wróżką",-5,3,"Ale gbur!"]]],
+["Mam paragon z zeszłego roku. Dostanę coś za niego za darmo?",[["Sprawdzę, czy towar ma jeszcze gwarancję",1,15,"No właśnie!"],["Paragon to pamiątka. Bardzo ładna",0,10,"Szkoda…"],["Można go oddać do kosza",-3,6,"Śmieszne."]]],
+["Czy kasa samoobsługowa też ma przerwę śniadaniową?",[["Ma – w przeciwieństwie do mnie",1,14,"Hehe, współczuję."],["Tak, o jedenastej je paragony",0,10,"Naprawdę?!"],["Proszę zapytać kasę",-4,5,"Dowcipniś."]]],
+["Czy ta deska sedesowa jest wygodna? Mogę usiąść?",[["Ekspozycja jest w alejce łazienkowej – tam śmiało",1,15,"O, dziękuję!"],["Na kasie nie, bo kolejka zazdrości",0,10,"Hehe."],["Proszę sobie wyobrazić",-3,6,"Wyobraźnię mam, ale…"]]],
+["Ta farba jest w kolorze „mysz w tunelu”. Czy jest też „mysz na wakacjach”?",[["Mieszalnik zrobi każdy odcień z wzornika",1,16,"To lecę!"],["Jest „kot w tunelu”, ale mysz nie wróciła",0,11,"Hahaha!"],["Mysz jest jedna",-3,6,"No dobrze…"]]],
+["Czy ta latarka świeci w dzień?",[["Świeci zawsze, tylko w dzień jest skromniejsza",1,14,"Ładnie powiedziane."],["Tylko w pochmurne dni",0,9,"Rozumiem…"],["Proszę sprawdzić w nocy",-3,6,"Mądrala."]]],
+["Czy ten młotek ma gwarancję? A jak go zgubię?",[["Gwarancja jest na wady, nie na roztargnienie",1,15,"Uczciwie."],["Wtedy młotek ma gwarancję wolności",0,10,"Hę?"],["To trzeba kupić drugi",-2,8,"No tak…"]]],
 ["Czy ten młotek jest do gwoździ, czy bardziej uniwersalny?",[["Do gwoździ, ale z wiarą da radę wszystkiemu",0,15,"No i to rozumiem!"],["Proszę zapytać na dziale narzędzi",-6,0,"Był{em}! Odesłali mnie tutaj!"],["Głównie do kciuków, sprawdzone",-2,8,"Hehe… dobra."]]],
 ["A ta żarówka na pewno świeci?",[["Proszę zachować paragon – w razie czego wymienimy",0,15,"Konkretnie."],["Jak się ją włączy, to tak",-4,6,"Bardzo śmieszne."],["Producent przysięga",-1,10,"No dobra."]]],
 ["Są jeszcze te śruby, co były w promocji w 2019?",[["Promocja minęła, ale śruby wciąż kręcą",0,12,"Szkoda… biorę."],["Tylko w muzeum handlu",-5,4,"Złożę skargę!"],["Sprawdzę w systemie… niestety nie",-2,9,"Wiedział{em}."]]],
@@ -344,6 +355,15 @@ kasy:[
 ["Mam kartę stałego klienta, ale w drugim telefonie, w domu.",[["Wyszukam po numerze telefonu",0,15,"O, nie wiedziałem!"],["To następnym razem",-2,8,"Szkoda."],["To niech {Pk} po niego pojedzie",-7,2,"Słucham?!"]]],
 ["Który klej jest najmocniejszy na świecie?",[["Ten od kolejki – nikt się nie odkleja",-1,12,"Haha, dobre."],["Doradca na dziale chemii dobierze",0,10,"Dzięki."],["Ten, który {Pk} trzyma",0,8,"No to biorę."]]]],
 ogrod:[
+["Czy ta trawa z rolki rośnie szybciej, jak się ją szybko rozwinie?",[["Rośnie tak samo – liczy się podlewanie",1,18,"Aha!"],["Tylko z górki",0,10,"Mam płaską działkę…"],["Proszę rozwinąć i sprawdzić",-3,6,"Mądrala."]]],
+["Czy ten kaktus gryzie?",[["Nie gryzie, ale kłuje – rękawice są w alejce 5",1,18,"Dobrze wiedzieć."],["Tylko jak jest głodny",0,10,"A czym go karmić?!"],["Proszę sprawdzić",-5,3,"Bardzo zabawne."]]],
+["Mogę porozmawiać z tą paprocią, czy się nada do mojego domu?",[["Śmiało, paprocie lubią rozmowy i wilgoć",1,18,"Wiedział{em}!"],["Ta jest nieśmiała, lepiej tamta",0,12,"Rozumiem ją."],["Rośliny nie mówią",-3,6,"Do mnie mówią!"]]],
+["Ile kosztuje ten krasnal, a ile z przyjaciółmi?",[["Pojedynczo 39 zł, w trójpaku taniej",1,16,"Biorę całą rodzinę!"],["Przyjaciele są bezcenni",0,10,"Ładnie powiedziane."],["Krasnale nie mają przyjaciół",-4,5,"Jakie smutne!"]]],
+["Ten nawóz jest wegański?",[["To nawóz mineralny – bez składników zwierzęcych",1,18,"Super!"],["Jest, ale nie przepada za brokułami",0,10,"…Hę?"],["Proszę nie jeść nawozu",-3,8,"Nie zamierzał{em}!"]]],
+["Jak posadzę śrubki, to wyrośnie mi regał?",[["Niestety nie, ale regały są w alejce 12",1,15,"Szkoda, liczył{em} na plony."],["Tylko jak się podlewa olejem",0,10,"Spróbuję!"],["Proszę nie sadzić śrub",-2,7,"Dobra, dobra."]]],
+["Moja żaba w oczku wodnym jest smutna. Macie coś na to?",[["Pompka napowietrzająca – lepsza woda, lepszy humor",1,18,"Biorę dwie!"],["Lusterko, żeby się nie nudziła",0,12,"To ma sens…"],["Smutna żaba to nie mój dział",-4,4,"Bez serca!"]]],
+["Czy ta tuja urośnie do jutra? Teściowa przyjeżdża.",[["Do jutra nie, ale mamy już duże okazy",1,16,"Biorę największą!"],["Urośnie, jak teściowa będzie patrzeć",0,11,"To ona patrzy na wszystko…"],["Proszę przełożyć teściową",-3,7,"Gdyby to było takie proste."]]],
+["Czy kwiaty lubią muzykę disco?",[["Badania mówią, że lubią spokojniejszą",1,15,"To puszczę im Chopina."],["Tylko w piątki",0,10,"A w weekend?"],["Proszę zapytać kwiaty",-3,6,"Pytał{em}, milczą."]]],
 ["Czy monstera przeżyje zimę na balkonie?",[["Nie – to roślina tropikalna, tylko w domu",2,20,"Dzięki, monstera uratowana!"],["Jak się ją opatuli kocem…",-4,5,"Spróbuję!"],["Zależy od optymizmu",-2,6,"Hm."]]],
 ["Ile razy podlewać kaktusa?",[["Rzadko – raz na 2–3 tygodnie latem, zimą prawie wcale",2,20,"Ekspert!"],["Codziennie, z miłością",-4,4,"Ok…"],["Wcale, to plastik",-3,4,"Jak to plastik?!"]]],
 ["Ten nawóz jest do pomidorów czy do trawy?",[["Na etykiecie: uniwersalny – do obu",1,15,"Super."],["Do pomidorów rosnących na trawie",-3,5,"Co?"],["Proszę zapytać doradcę",-2,8,"Nikogo nie ma!"]]],
@@ -351,13 +371,21 @@ ogrod:[
 ["Ta ziemia jest organiczna?",[["Torf i kompost – skład jest na worku",1,15,"Dziękuję."],["Ziemia jest z Ziemi",-2,8,"Mądrala."],["Nie wiem, ja tylko kasuję",-4,4,"Nikt tu nic nie wie!"]]],
 ["Która roślina przeżyje, jak wyjadę na miesiąc?",[["Zamiokulkas – prawie niezniszczalny",2,20,"Biorę!"],["Sztuczna, z działu dekoracji",0,12,"Też o tym myślał{em}."],["Żadna, proszę nie wyjeżdżać",-3,5,"…"]]]],
 bud:[
+["Ile cegieł potrzeba na dom? Taki normalny.",[["Zależy od projektu – przy dziale jest kalkulator",1,15,"A, dobra."],["Wszystkie, które mamy, i jedną zapasową",0,10,"Hehe."],["Więcej, niż zmieści się do bagażnika",-2,8,"No to dowcip."]]],
+["Ten cement jest szybkoschnący? Bo ja się śpieszę.",[["Ten wiąże w 15 minut – w sam raz dla zabieganych",1,18,"Jak dla mnie!"],["Schnie szybciej, jak się na niego krzyczy",0,10,"Spróbuję…"],["Pośpiech szkodzi cementowi",-2,8,"Ale filozof."]]],
+["Mogę wziąć tylko pół worka gipsu?",[["Całe worki, ale jest mniejsze opakowanie 5 kg",1,18,"O, idealnie."],["Mogę przeciąć, ale połowa zostaje mi na pamiątkę",0,10,"Ha!"],["Nie",-5,3,"Ale opryskliwie!"]]],
+["Ta deska jest z prawdziwego drzewa czy z udawanego?",[["Lite drewno sosnowe – jest na etykiecie",1,16,"No to dobrze."],["Udawane drzewa są w dziale dekoracji",0,12,"Logiczne."],["Z drzewa na niby",-3,5,"Kpi {P} ze mnie?"]]],
+["Wiertarka udarowa – czy ona uderza też mnie?",[["Tylko ścianę, ale okulary ochronne polecam",1,16,"Okulary też biorę!"],["Tylko jak się jej nie lubi",0,10,"Już ją lubię."],["Jak się źle trzyma – owszem",-2,8,"Straszne."]]],
+["Po ile ten piasek? Na plaży był za darmo.",[["Ten jest płukany, do zaprawy – plażowy się nie nadaje",1,15,"A, to co innego."],["Na plaży też płacicie, tylko w lodach",0,12,"Hehe, prawda."],["To proszę jechać nad morze",-5,3,"Bezczelność!"]]],
+["Czy ten kask chroni też przed żoną?",[["Przed spadającymi przedmiotami – w tym przed wałkiem",0,14,"Hahaha, biorę dwa!"],["Na to jest kask z certyfikatem małżeńskim",0,10,"Gdzie on jest?!"],["Proszę nie żartować na kasie",-3,5,"Sztywniak."]]],
+["Czy jak wezmę dwie palety, to jedną dacie gratis?",[["Przy dużym zamówieniu dział budowlany zrobi wycenę",1,16,"No to idę negocjować!"],["Gratis jest folia na palecie",0,10,"Coś zawsze."],["A pensję też chce {Pk} gratis?",-5,3,"Co za tupet!"]]],
 ["Mogę zapłacić za cement teraz, a odebrać za tydzień?",[["Tak, zrobimy odbiór odroczony",1,15,"Super."],["Tylko jak zabierze {Pk} dziś",-3,6,"Szkoda."],["Cement nie czeka",-2,5,"Co?"]]],
 ["Paleta cegieł zmieści się do małego hatchbacka?",[["Mamy wynajem przyczepki",1,18,"O, to biorę!"],["Na raty – w kilku kursach",0,10,"No to jadę."],["Do hatchbacka mieści się hatchback",-2,8,"Haha…"]]],
 ["Zamknijcie tę bramę, bo marznę!",[["Też marznę – zgłoszę kierowniczce",0,10,"Solidarność!"],["To brama dla wózków widłowych, niestety",-1,12,"Rozumiem…"],["To niech {Pk} kupi polar, dział odzieży",-4,5,"Bezczelność!"]]],
 ["Czemu deska krzywa? Chcę prostą!",[["Pomogę wymienić na prostą",-2,15,"Dzięki."],["Drewno żyje",-1,8,"Moje też."],["Proste są w innym markecie",-5,2,"Skarga!"]]],
 ["Rabacik dla fachowca będzie?",[["Karta firmowa daje rabat – mogę założyć",1,18,"O, dawaj!"],["Ceny są stałe",-2,8,"Szkoda."],["Uśmiech gratis",-1,10,"No dobra."]]]]};
 
-const BOOM=["Jednak nie pasuje do koncepcji.","{żona} mówi, że kolor jest „zbyt pistacjowy”.","{doszedł} do samochodu i mi się odwidziało.","W internecie jest taniej. O 20 groszy.","Jest za ciężkie. Odkrył{em} to, niosąc.","Okazało się, że w domu mam już trzy takie.","Teść mówi, że lepsze były w latach 90.","Pies na to krzywo spojrzał.","Zmierzył{em} w głowie i nie pasuje."];
+const BOOM=["Pomyliłem kolor. Chciałem biały, a to jest… śnieżnobiały.".replace('Pomyliłem','Pomylił{em}').replace('Chciałem','Chciał{em}'),"Kot na to usiadł w aucie i teraz to jego.","Wiertarka jest za głośna. Sprawdzał{em} na parkingu.","Sąsiad ma taką samą. Nie będę jak sąsiad.","W instrukcji jest za dużo słów.","Jednak nie pasuje do koncepcji.","{żona} mówi, że kolor jest „zbyt pistacjowy”.","{doszedł} do samochodu i mi się odwidziało.","W internecie jest taniej. O 20 groszy.","Jest za ciężkie. Odkrył{em} to, niosąc.","Okazało się, że w domu mam już trzy takie.","Teść mówi, że lepsze były w latach 90.","Pies na to krzywo spojrzał.","Zmierzył{em} w głowie i nie pasuje."];
 const BOOMA=[["Przyjmuję zwrot – poproszę paragon",-3,15,"Proszę, jeszcze ciepły."],["Zwroty w Punkcie Obsługi Klienta",-6,4,"Gdzie to jest?! To drugi koniec hali!"],["Może da mu {Pk} jeszcze szansę?",-4,8,"…Pomyślę. Ale wrócę."]];
 const BOSS=[
 ["Na półce było 19,99, a tu 21,49! Oszustwo!",["Sprawdzę etykietę i wyrównam, jeśli to nasz błąd","Taki mamy system","To pewnie stara etykieta, nie mój problem"]],
@@ -370,13 +398,13 @@ const BOSS=[
 const REG=["„Dziękujemy za cierpliwość, Państwa opinia jest dla nas ważna.”","„Zgodnie z procedurą proszę o chwilę cierpliwości.”","„Życzymy udanych zakupów. Zapraszamy ponownie.”"];
 const RADIO=["Ochrona: wózek bez nadzoru w alejce 14. Powtarzam: wózek. Bez odbioru.","Radiowęzeł: uprzejmie prosimy właściciela białego busa o… o czymkolwiek.","Ochrona: pan w kamizelce odblaskowej NIE jest naszym pracownikiem. Powtarzam: NIE jest.","Dział farb: klient chce „ten kolor, co u sąsiada”. Czy ktoś zna sąsiada?","Kierowniczka: przerwa zostanie przyznana w terminie późniejszym. Bliżej nieokreślonym.","Ochrona: obiekt „pani z fikusem” zmierza do wyjścia przez wejście. Obserwujemy.","Magazyn: wózek widłowy stoi na drodze ewakuacyjnej. Ewakuacja przełożona.","Radiowęzeł: zapraszamy na promocję gwoździ. Gwoździe, proszę Państwa.","Ochrona: kod żółty. Ktoś otworzył próbnik farby. Jest wszędzie.","Kierowniczka: kto wziął mój długopis? Pytam grzecznie. Na razie.","Ochrona: dziecko w wózku sklepowym prowadzi dziecko w wózku sklepowym. Odbiór.","Radiowęzeł: z przyczyn technicznych muzyka będzie grała dalej."];
 const ROT=["{n}, zmiana! Natychmiast na {z}, bo tam nikogo nie ma!","{n}, Krysia poszła na przerwę trzy godziny temu i nie wróciła. Przejmujesz {z}.","{n}, pół osoby na stanowisko to za mało. Lecisz na {z}, połówkę zostaw tutaj.","{n}, kolejka na {z} sięga działu łazienek. Biegiem!","{n}, grafik mówi, że cię nie ma, ale jesteś. Skoro jesteś – {z}!"];
-const REM=["Halo? Jest tam ktoś?","Ja nie mam całego dnia.","Długo jeszcze?","Pytał{em} o coś prostego…","No słucham, słucham…","W markecie obok już by odpowiedzieli.","Proszę się nie zastanawiać, tylko odpowiedzieć.","Czy ja mówię niewyraźnie?","Mam wrażenie, że rozmawiam ze ścianą.","Za moich czasów kasjer wiedział wszystko.","Pierwszy dzień w pracy, co?","Może zawołać kogoś, kto się zna?","Tik-tak, tik-tak.","{P} się zawiesił{a}, czy jak?","Wiedza tajemna, rozumiem."];
+const REM=["Halo? Jest tam ktoś?","Ziemia do kasy, odbiór!","Ja tu korzenie zapuszczam.","Proszę mrugnąć, jak {P} żyje.","No, wydukaj że coś.".replace('wydukaj że','niech {P} wydusi'),"Moja babcia szybciej odpowiada, a ma 94 lata.","Szybciej by mi doradził pies sąsiada.","Ja nie mam całego dnia.","Długo jeszcze?","Pytał{em} o coś prostego…","No słucham, słucham…","W markecie obok już by odpowiedzieli.","Proszę się nie zastanawiać, tylko odpowiedzieć.","Czy ja mówię niewyraźnie?","Mam wrażenie, że rozmawiam ze ścianą.","Za moich czasów kasjer wiedział wszystko.","Pierwszy dzień w pracy, co?","Może zawołać kogoś, kto się zna?","Tik-tak, tik-tak.","{P} się zawiesił{a}, czy jak?","Wiedza tajemna, rozumiem."];
 const REMB=["Ogłuchł{a} {P}?!","Nagrywam to telefonem!","Proszę mi tu nie milczeć!","Znam dyrektora regionalnego!","Śmiechu warte! I to ma być obsługa?","Ja płacę za tę ciszę?!","Mam czas. Dużo czasu. I mnóstwo gwiazdek do odjęcia."];
 const REMS=["No i co teraz? Znowu piszczy!","Proszę coś kliknąć, cokolwiek!","Ja chciał{em} tylko zapłacić za jedną śrubkę…","Miało być szybciej niż na zwykłej kasie!"];
-const REMP=["Przecież mówię, jak płacę!","No, terminal, terminal…","Mam tak stać z kartą do jutra?","Halo, płacę! Pieniądze! Ktoś chce?"];
-const REMSC=["{P} to skanuje czy ogląda?","Tylko proszę nie upuścić.","Nie śpieszy się {P}, widzę.","Ja bym to szybciej zeskanowa{ła}.","Widać, że to nie na akord."];
-const cfill=(t,c)=>{const k=c&&c.g==='K';return fill(String(t).replace(/\{em\}/g,k?'am':'em').replace(/\{ła\}/g,k?'ła':'ł').replace(/\{sam\}/g,k?'Sama':'Sam').replace(/\{doszedł\}/g,k?'Doszłam':'Doszedłem').replace(/\{żona\}/g,k?'Mąż':'Żona').replace(/\{Pk\}/g,k?'Pani':'Pan'))};
-const fill=t=>t.replace(/\{P\}/g,P.g==='K'?'Pani':'Pan').replace(/\{a\}/g,P.g==='K'?'a':'');
+const REMP=["Karta mi zaraz w ręce uschnie.","Płacę, płacę, tylko czy ktoś przyjmuje?","Przecież mówię, jak płacę!","No, terminal, terminal…","Mam tak stać z kartą do jutra?","Halo, płacę! Pieniądze! Ktoś chce?"];
+const REMSC=["Ja bym to już dawno zeskanował{ła}, i to oczami.","Proszę skanować, a nie podziwiać.","To nie muzeum, proszę {P}.","{P} to skanuje czy ogląda?","Tylko proszę nie upuścić.","Nie śpieszy się {P}, widzę.","Ja bym to szybciej zeskanowa{ła}.","Widać, że to nie na akord."];
+const cfill=(t,c)=>{const k=c&&c.g==='K';return fill(String(t).replace(/\{em\}/g,k?'am':'em').replace(/\{ła\}/g,k?'ła':'ł').replace(/\{sam\}/g,k?'Sama':'Sam').replace(/\{doszedł\}/g,k?'Doszłam':'Doszedłem').replace(/\{żona\}/g,k?'Mąż':'Żona').replace(/\{Pk\}/g,k?'Pani':'Pan').replace(/\{Pg\}/g,k?'Pani':'Pana').replace(/\{Pa\}/g,k?'Panią':'Pana'))};
+const fill=t=>t.replace(/\{P\}/g,P.g==='K'?'Pani':'Pan').replace(/\{a\}/g,P.g==='K'?'a':'').replace(/\{pe\}/g,P.g==='K'?'am':'em');
 const PROB={waga:["Nieoczekiwany przedmiot w strefie pakowania","Zatwierdź na wadze"],ufo:["Klient patrzy na skaner jak na statek kosmiczny","Pokaż, gdzie jest kod kreskowy"],kod:["Śruby luzem – brak kodu","Wpisz kod z naklejki wagi"],karta:["Klient przykłada telefon do ekranu zamiast do terminala","Pokaż terminal płatniczy"],thief:["Pół koszyka „zapomniane”","„Chyba coś się nie zeskanowało – pomogę”"]};
 const HELP=[
 ["Nieoczekiwany przedmiot w strefie pakowania.","Zatwierdź na wadze"],
@@ -393,7 +421,20 @@ const HELP=[
 ["„Należy mi się rabat, bo skanuję za was!”","Grzecznie wyjaśnij, że rabatu nie ma"],
 ["„Wcisnął{em} przez przypadek język węgierski.”","Przełącz język na polski"],
 ["„Karta nie przechodzi. Na pewno to wina kasy.”","Zaproponuj ponowną próbę lub inną kartę"]];
-const ANGRY=["Co to za maszyna…","No przecież zeskanował{em}!","Nie wierzę, znowu!","Kto to wymyślił…","Halo, jest tu ktoś z obsługi?","Zaraz to rzucę i wyjdę.","Piszczy i piszczy…"];
+const PYSK=[
+["Co się {P} tak patrzy? Klienta nie widział{a}?",["Przepraszam, zamyślił{pe} się – już obsługuję","Patrzę na ekran, nie na {Pa}","Widział{pe}, ale takiego jeszcze nie"]],
+["W internecie jest taniej, a wy tu zdzieracie!",["Rozumiem, sprawdzę, czy możemy dopasować cenę","Ceny ustala centrala","To proszę przykręcić internet do ściany"]],
+["Za co wy w ogóle bierzecie pensję?",["Za to, żeby {Pa} sprawnie obsłużyć – już się staram","Za zmianę, proszę {Pg}","Za słuchanie takich pytań"]],
+["Ja tu jestem klientem i mam zawsze rację!",["Oczywiście, sprawdźmy razem, co się da zrobić","Ma {Pk} rację, że jest klientem","Klient ma rację, ale paragon ma kasa"]],
+["Młodzież dziś nic nie umie. Ja w waszym wieku…",["Pewnie miał{ła} {Pk} ciekawą pracę – zaraz kończę","Uczę się codziennie","W waszym wieku to były jeszcze dinozaury"]],
+["Trzeci raz pytam o tę farbę w innym odcieniu!",["Przepraszam – sprawdzę od razu w systemie","Odcienie miesza dział farb","A ja trzeci raz mówię, że jestem kasą, nie mieszalnikiem"]],
+["Proszę się nie uśmiechać, to irytujące!",["Dobrze, skupię się na zakupach","Taki mam regulamin","Nie mogę przestać, tak mnie {Pk} bawi"]],
+["Ja znam właściciela tej sieci!",["To miło – zrobię wszystko, żeby był zadowolony","Proszę go pozdrowić","To niech go {Pk} poprosi o podwyżkę dla mnie"]],
+["Wolniej się nie da? Ślimak by mnie już obsłużył!",["Przepraszam, przyspieszam","Ślimaki nie mają kasy fiskalnej","To zapraszam do ślimaka"]],
+["Za moich czasów obsługa stała na baczność!",["Staram się stać jak najprościej – już kończę","Czasy się zmieniły","Za {Pg} czasów kasy były na korbkę"]]];
+const PYSKR=["Co?! Jak {P} do mnie mówi?!","No i proszę, jaka obsługa wyszczekana!","Ja to nagram i wrzucę do internetu!","Zaraz zobaczymy, co na to kierowniczka!","Słyszeliście? Wszyscy słyszeli!","Bezczelność! Ja tu wydaję pieniądze!"];
+const PYSKC=["No… dobrze.","Hm. Niech będzie.","Dobra, dobra, proszę kasować.","No, od razu lepiej.","Tylko bez takich min."];
+const ANGRY=["Mądra kasa, głupi ludzie, czy odwrotnie?","Znowu „nieoczekiwany przedmiot”. To moja ręka!","Pip, pip, pip… zaraz ja zapiszczę.","Co to za maszyna…","No przecież zeskanował{em}!","Nie wierzę, znowu!","Kto to wymyślił…","Halo, jest tu ktoś z obsługi?","Zaraz to rzucę i wyjdę.","Piszczy i piszczy…"];
 const SHN={'#2c3e66':'granatowej','#5a5f66':'szarej','#7a3b2e':'bordowej','#3d6b4f':'zielonej','#8a6d3b':'brązowej','#444b55':'grafitowej','#b33a3a':'czerwonej','#6b4c8a':'fioletowej'};
 const PROBW=["Zrestartuj klienta","Udawaj, że nie widzisz","Zawołaj kierowniczkę przez cały sklep","Uderz w ekran z wyczuciem"];
 const SK=['#f2c6a0','#e7b08a','#c98e66','#8d5a3b','#f6d3b8'],HR=['#3b2a20','#6b5340','#a77b4f','#222','#c9c9c9','#d9a441'],SH=['#2c3e66','#5a5f66','#7a3b2e','#3d6b4f','#8a6d3b','#444b55','#b33a3a','#6b4c8a'];
@@ -518,7 +559,7 @@ function mkCust(type){
 }
 function newGame(){
   S={leaving:null,pend:null,tr:null,t:0,len:192,zone:'ogrod',pat:100,legs:0,warm:100,score:0,queue:[],cur:null,sheet:null,reg:0,trans:0,next:null,nextSpawn:.6,nextRot:R(28,40),nextRadio:R(4,8),gate:{st:'shut',t:R(6,10)},stations:[],pos:1,walk:null,boom:[],we:P.we,paused:false,dirty:true,over:false,
-    st:{served:0,steps:0,gate:0,caught:0,stolen:0,boom:0,boss:0,regul:0,rot:0,minWarm:100,wrong:0,ans:0,heavy:0,probs:0}};
+    st:{served:0,steps:0,gate:0,caught:0,stolen:0,boom:0,boss:0,regul:0,rot:0,minWarm:100,wrong:0,ans:0,heavy:0,probs:0,pysk:0,skarga:0}};
   initZone();
 }
 function initZone(){
@@ -579,27 +620,32 @@ function startCust(c){
   c.atT=0;c.phase='scan';const z=S.zone;
   if(c.type==='ret'){c.phase='talk';openSheet({who:'Klient-bumerang wrócił po '+Math.round(c.away)+' s',q:c.reason,opts:BOOMA.map(a=>({t:a[0],p:a[1],s:a[2],r:a[3]})),kind:'ret'});return}
   if(c.type==='boss'){c.phase='talk';c.anger=100;bossRound(c);return}
-  if(Math.random()<(z==='ogrod'?.5:.3)){const q=pick(Q[z]||Q.kasy);c.phase='talk';openSheet({who:'Klient pyta',q:q[0],opts:shuf(q[1]).map(a=>({t:a[0],p:a[1],s:a[2],r:a[3]})),kind:'q'})}
-  else c.say=pick(['Dzień dobry, szybko poproszę.','Tylko to.','Paragon niepotrzebny. A nie, jednak potrzebny.','Ja tu tylko na chwilę.','…','A to nie miało być taniej?']);
+  if(Math.random()<(S.we?.18:.12)){c.phase='talk';c.anger=55;S.st.pysk++;pyskRound(c);return}
+  if(Math.random()<(z==='ogrod'?.5:.35)){const q=pick(Q[z]||Q.kasy);c.phase='talk';openSheet({who:'Klient pyta',q:q[0],opts:shuf(q[1]).map(a=>({t:a[0],p:a[1],s:a[2],r:a[3]})),kind:'q'})}
+  else say(c,pick(['Dzień dobry, szybko poproszę.','Tylko to.','Paragon niepotrzebny. A nie, jednak potrzebny.','Ja tu tylko na chwilę.','A to nie miało być taniej?','Dzień dobry. Jest tu jakaś promocja dla mnie?','Ja to biorę na próbę.','Dostał{em} listę zakupów i nic z niej nie rozumiem.','Szybciutko, bo mam auto na zakazie.','Proszę na paragon i fakturę. I jeszcze raz paragon.','Ja tylko zapytać… a nie, płacę.','Czy to wszystko przechodzi przez taśmę? Bo nie lubię taśm.','Dzień dobry, ja w sprawie tego… no… tego.','Trzecia kasa dzisiaj, mam nadzieję, że ostatnia.','Ja jestem tu w ogóle przypadkiem.']));
 }
 function bossRound(c){
   const l=pick(BOSS),order=shuf([0,1,2]);
   openSheet({who:'KLIENT ROSZCZENIOWY · sobotni boss',q:l[0],opts:order.map(i=>({t:l[1][i],ang:[-40,-15,20][i],p:[0,-3,-10][i],s:[20,6,0][i]})),kind:'boss'});
 }
 function sheetCust(o){return o.kind==='samo'?(S.stations[o.st]&&S.stations[o.st].c):S.cur}
-function openSheet(o){o.age=0;o.nr=o.kind==='samo'?3:4.5;o.lim=o.kind==='boss'?11:o.kind==='samo'?0:13;
+function pyskRound(c){const l=pick(PYSK),order=shuf([0,1,2]);
+  openSheet({who:'PYSKÓWKA · klient się nakręca',q:l[0],opts:order.map(i=>({t:l[1][i],ang:[-35,-12,22][i],p:[-2,-3,6][i],s:[12,4,0][i],sn:i===2})),kind:'pysk'})}
+function storm(c){S.st.skarga++;S.sheet=null;addScore(-25);say(c,'Dość tego! Idę do kierowniczki ze skargą!');leave();setTimeout(()=>radio('Kierowniczka: '+P.name+', mam tu skargę na ciebie. Porozmawiamy po zmianie.',true,true),600)}
+function openSheet(o){o.age=0;o.nr=o.kind==='samo'?3:4.5;o.lim=o.kind==='boss'||o.kind==='pysk'?11:o.kind==='samo'?0:13;
   const c=sheetCust(o);o.q=cfill(o.q,c);o.opts.forEach(x=>x.t=cfill(x.t,c));
   S.sheet=o;S.dirty=true;
   if(o.kind!=='samo')speak(o.q,o.kind==='boss'?'boss':'klient',false,c);else if(/pomoc|irytuje/.test(o.who))speak(o.q,/^„/.test(o.q)?'klient':'rad',false,c)}
 function say(c,t){t=cfill(t,c);c.say=t;speak(t,c.type==='boss'?'boss':'klient',false,c)}
 function sheetTick(dt){
   const sh=S.sheet;if(!sh)return;if(custTalking())return;sh.age+=dt;
-  if(sh.age>=sh.nr){sh.nr+=sh.kind==='boss'?2.6:3.2;
-    sh.rem=cfill(pick(sh.kind==='boss'?REMB:sh.kind==='samo'?REMS:REM));addPat(sh.kind==='boss'?-5:-3);
+  if(sh.age>=sh.nr){sh.nr+=sh.kind==='boss'||sh.kind==='pysk'?2.6:3.2;
+    sh.rem=cfill(pick(sh.kind==='boss'||sh.kind==='pysk'?REMB:sh.kind==='samo'?REMS:REM),sheetCust(sh));addPat(sh.kind==='boss'||sh.kind==='pysk'?-7:-4);
     speak(sh.rem,sh.kind==='boss'?'boss':'klient',false,sheetCust(sh));S.dirty=true}
   if(sh.lim&&sh.age>=sh.lim){const c=S.cur;S.st.wrong++;sfx.bad();
     if(!c){S.sheet=null;return}
     if(sh.kind==='boss'){c.anger=Math.min(100,c.anger+20);addPat(-6);bossRound(c);S.sheet.rem='Milczenie to też odpowiedź! SKANDAL!';return}
+    if(sh.kind==='pysk'){c.anger+=20;addPat(-6);if(c.anger>=100){storm(c);return}pyskRound(c);S.sheet.rem='Co, zatkało?!';return}
     addPat(-8);S.sheet=null;say(c,sh.kind==='ret'?'Nie to nie! Idę do Punktu Obsługi i opowiem, jak tu traktują ludzi!':'Dobra, nieważne. {sam} sprawdzę w internecie, skoro nikt tu nic nie wie.');
     if(sh.kind==='ret'){S.st.boom++;leave()}else c.phase='scan';S.dirty=true}
 }
@@ -617,7 +663,16 @@ function answer(i,e){
     else bossRound(c);
     S.dirty=true;return;
   }
+  if(sh.kind==='pysk'){
+    c.anger+=o.ang;
+    if(o.sn&&S.reg<=0)say(c,pick(PYSKR));
+    if(c.anger>=100){storm(c);S.dirty=true;return}
+    if(c.anger<=0){addScore(15);say(c,pick(PYSKC));c.phase='scan';S.sheet=null}
+    else pyskRound(c);
+    S.dirty=true;return;
+  }
   S.sheet=null;say(c,o.r||'');
+  if(sh.kind==='q'&&(o.p||0)<=-5&&Math.random()<.45&&S.reg<=0){c.anger=60;S.st.pysk++;setTimeout(()=>{if(S.cur===c&&!S.sheet)pyskRound(c)},1200);S.dirty=true;return}
   if(sh.kind==='ret'){S.st.boom++;leave()}else c.phase='scan';
   S.dirty=true;
 }
@@ -642,13 +697,13 @@ function counterUpdate(dt){
   for(const b of S.boom){b.t-=dt;if(b.t<=0){b.c.away=S.t-b.t0;b.c.items=[];S.queue.unshift(b.c);addPat(-3);radio('Ochrona: klient-bumerang zawraca do kasy. Powtarzam: zawraca.',true);S.dirty=true}}
   S.boom=S.boom.filter(b=>b.t>0);
   S.queue.forEach(c=>c.wait+=dt);
-  const q=S.queue.length;addPat(-dt*Math.max(0,q-3)*.55);
-  if(!q&&!S.cur)S.pat=Math.min(100,S.pat+dt*.6);
+  const q=S.queue.length;addPat(-dt*(.15+Math.max(0,q-2)*.8));
+  if(!q&&!S.cur)S.pat=Math.min(100,S.pat+dt*.25);
   if(S.leaving&&!custTalking()){S.leaving=null;S.dirty=true}
   if(!S.cur&&!S.leaving&&q&&!S.pend&&!custTalking()){S.cur=S.queue.shift();startCust(S.cur);S.dirty=true}
-  if(S.cur){const c=S.cur;c.atT+=dt;if(S.sheet&&S.sheet.kind==='boss')addPat(-dt*1.3);
+  if(S.cur){const c=S.cur;c.atT+=dt;if(S.sheet&&(S.sheet.kind==='boss'||S.sheet.kind==='pysk'))addPat(-dt*2);
     if(!S.sheet&&(c.phase==='pay'||c.phase==='scan')){if(c.lp!==c.phase){c.lp=c.phase;c.idle=0;c.nr=c.phase==='pay'?4:11}
-      c.idle+=dt;if(c.idle>=c.nr){c.nr+=c.phase==='pay'?3.5:6;addPat(c.phase==='pay'?-3:-1.5);say(c,pick(c.phase==='pay'?REMP:REMSC));S.dirty=true}}}
+      c.idle+=dt;if(c.idle>=c.nr){c.nr+=c.phase==='pay'?3.5:6;addPat(c.phase==='pay'?-4:-2.5);say(c,pick(c.phase==='pay'?REMP:REMSC));S.dirty=true}}}
   if(S.zone==='bud'){const g=S.gate;g.t-=dt;
     if(g.t<=0){if(g.st==='shut'){g.st='warn';g.t=1.8}else if(g.st==='warn'){g.st='open';g.t=R(4,6);S.st.gate++;sfx.gate();buzz(120);radio('Magazyn: otwieramy bramę, wjeżdża paleta. Trzymajcie czapki.')}else{g.st='shut';g.t=R(9,16)}S.dirty=true}}
 }
@@ -675,6 +730,7 @@ function samoUpdate(dt){
         if(k.ang.nr<=0){k.ang.nr=3.8;const line=cfill(pick(ANGRY),k.c);speak(line,'klient',false,k.c);kfloat(i,line)}
         if(k.ang.t<=0){addPat(-15);sfx.bad();kioskLeave(k,'Nikt nie pomoże? To ja dziękuję!')}}return}
     if(k.st==='scan'){if(helping)return;k.nt-=dt;if(k.nt>0)return;
+      if(k.ix>=k.c.items.length){k.st='pay';k.nt=R(1.2,2.2);return}
       const it=k.c.items[k.ix];it.bag=true;
       if(k.ix===k.skipIx){it.skip=true;if(Math.random()<.65)k.repT=R(3,7)}else{it.sc=true;tone(1500,.04,'square',.012)}
       k.ix++;k.nt=k.fast?R(.4,.7):R(1,1.9);
@@ -688,7 +744,7 @@ function samoUpdate(dt){
       else{S.st.served++;S.score+=6}
       kioskLeave(k)}
   });
-  addPat(-dt*act*.35);if(!act)S.pat=Math.min(100,S.pat+dt*.4);
+  addPat(-dt*(.15+act*.6));if(!act)S.pat=Math.min(100,S.pat+dt*.15);
   if(S.walk){S.walk.t-=dt;if(S.walk.t<=0){const to=S.walk.to;S.walk=null;S.pos=to;if(to!=='p')openSamo(to);S.dirty=true}}
 }
 function scoPt(to){
@@ -787,7 +843,7 @@ function renderStage(){
 function sheetHTML(){
   const sh=S.sheet;
   if(sh){const reg=S.reg>0;
-    return `<div class="sheet${reg?' reg':''}"><div class="who">${esc(sh.who)}</div><div class="q">${esc(sh.q)}</div>${sh.lim?`<div class="imp"><i style="width:${Math.max(0,100-sh.age/sh.lim*100)}%"></i></div>`:''}${sh.rem?`<div class="rem">„${esc(sh.rem)}”</div>`:''}${sh.kind==='boss'&&S.cur?`<div class="anger"><i style="width:${S.cur.anger}%"></i></div>`:''}${sh.opts.map((o,i)=>`<button type="button" data-ans="${i}">${esc(reg?REG[i%REG.length]:o.t)}</button>`).join('')}</div>`}
+    return `<div class="sheet${reg?' reg':''}"><div class="who">${esc(sh.who)}</div><div class="q">${esc(sh.q)}</div>${sh.lim?`<div class="imp"><i style="width:${Math.max(0,100-sh.age/sh.lim*100)}%"></i></div>`:''}${sh.rem?`<div class="rem">„${esc(sh.rem)}”</div>`:''}${(sh.kind==='boss'||sh.kind==='pysk')&&S.cur?`<div class="anger"><i style="width:${Math.max(0,Math.min(100,S.cur.anger))}%"></i></div>`:''}${sh.opts.map((o,i)=>`<button type="button" data-ans="${i}">${esc(reg?REG[i%REG.length]:o.t)}</button>`).join('')}</div>`}
   return '';
 }
 function renderHUD(){
@@ -814,7 +870,7 @@ function update(dt){
   const m=mul(),z=S.zone;
   S.st.steps+=dt*(z==='samo'?.5:1.3);
   S.legs=Math.min(100,S.legs+dt*(z==='samo'?.42:.13)*m.legs);
-  if(S.legs>80)addPat(-dt*.25);
+  if(S.legs>80)addPat(-dt*.45);if(S.warm<40)addPat(-dt*.35);if(S.we)addPat(-dt*.1);
   if(z==='bud'&&S.gate.st==='open')S.warm=Math.max(0,S.warm-dt*13*m.cold);else S.warm=Math.min(100,S.warm+dt*(z==='bud'?.6:2.5));
   S.st.minWarm=Math.min(S.st.minWarm,S.warm);
   S.nextRadio-=dt;if(S.nextRadio<=0){radio(pick(RADIO));S.nextRadio=R(9,15)}
@@ -874,7 +930,7 @@ function endShift(){
   S.over=true;cancelAnimationFrame(raf);$('#wscene').classList.remove('on');$('#dim').style.opacity=0;hush();setTimeout(()=>speak('Koniec zmiany. Ocena kierowniczki: '+grade(S.score)+'.','kier',true),300);$('#banner').classList.remove('on');$('#regtag').classList.remove('on');
   const st=S.st,legs=Math.max(1,Math.ceil(S.legs/10)),tmin=Math.round(4+st.minWarm*.18);
   const d=new Date(),ds=d.getDate()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear();
-  const rows=[['Obsłużeni klienci',st.served],['Przebyte kroki',Math.round(st.steps).toLocaleString('pl-PL')],['Przerzucenia między działami',st.rot],['Otwarcia bramy na budowlance',st.gate],['Najniższa odczuwalna temperatura',tmin+'°C'],['Ból nóg (skala urzędowa)',legs+'/10'],['Dźwignięte ciężkie towary',st.heavy],['Klienci, którzy „zapomnieli” zeskanować – wykryci',st.caught],['…oraz ci, którzy wyszli z łupem',st.stolen],['Zwroty w trybie bumerangu',st.boom],['Pokonani klienci roszczeniowi',st.boss],['Przypadki „paskowego uśmiechu fachowca”',st.regul],['Odpowiedzi nietrafione / pyskówki',st.wrong]];
+  const rows=[['Obsłużeni klienci',st.served],['Przebyte kroki',Math.round(st.steps).toLocaleString('pl-PL')],['Przerzucenia między działami',st.rot],['Otwarcia bramy na budowlance',st.gate],['Najniższa odczuwalna temperatura',tmin+'°C'],['Ból nóg (skala urzędowa)',legs+'/10'],['Dźwignięte ciężkie towary',st.heavy],['Klienci, którzy „zapomnieli” zeskanować – wykryci',st.caught],['…oraz ci, którzy wyszli z łupem',st.stolen],['Zwroty w trybie bumerangu',st.boom],['Pokonani klienci roszczeniowi',st.boss],['Przypadki „paskowego uśmiechu fachowca”',st.regul],['Pyskówki z klientami',st.pysk],['Skargi do kierowniczki',st.skarga],['Odpowiedzi nietrafione',st.wrong]];
   $('#doc').innerHTML=`<h2>PROTOKÓŁ Z PRZEBIEGU ZMIANY</h2><p class="sub">nr ${RI(100,999)}/KAS/${d.getFullYear()} · sporządzono dnia ${ds} · ${S.we?'sobota handlowa':'dzień powszedni'}</p><p style="margin:0 0 8px">Pracownik/pracowniczka: <b id="dn"></b></p><table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table><div class="tot">${S.score} pkt</div><p class="sub">Ocena kierowniczki: ${grade(S.score)}</p><div class="stamp">ZMIANA<br>ZALICZONA</div><div class="sig"><span>podpis pracownika: nieczytelny ze zmęczenia</span><span>kierowniczka: w biegu</span></div>`;
   $('#dn').textContent=P.name;
   lastSummary=`Zmiana na kasie – ${P.name}: ${S.score} pkt (${S.we?'sobota handlowa':'wtorek'}). Klienci: ${st.served}, kroki: ${Math.round(st.steps)}, brama: ${st.gate}×, bumerangi: ${st.boom}, ból nóg ${legs}/10. ${grade(S.score)}.`;
