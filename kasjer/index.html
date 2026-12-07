@@ -445,13 +445,26 @@ function voiceFor(who,c){
   if(boss)pitch=Math.max(0.01,pitch-.25);
   return [v,pitch,rate];
 }
+/* Kolejka mowy: nic nie mówi naraz. Klient ma pierwszeństwo, słuchawka czeka. */
+const SQ={q:[],cur:null,wd:0};
 function speak(t,who,prio,c){
   if(!TTS.on||!TTS.ok||!t)return;
-  try{const ss=speechSynthesis;if(prio)ss.cancel();else if(ss.pending)return;
-    const u=new SpeechSynthesisUtterance(String(t).replace(/[„”"…]/g,' ').replace(/BLIK/g,'blik'));u.lang='pl-PL';
-    const [v,pi,ra]=voiceFor(who,c);if(v)u.voice=v;u.pitch=Math.max(0,Math.min(2,pi));u.rate=ra;ss.speak(u)}catch(e){}
+  const kind=(who==='klient'||who==='boss')?'cust':'radio';
+  if(kind==='cust')SQ.q=SQ.q.filter(x=>x.kind!=='cust');
+  else if(SQ.q.filter(x=>x.kind==='radio').length>=2){const i=SQ.q.findIndex(x=>x.kind==='radio'&&!x.prio);if(i>=0)SQ.q.splice(i,1);else if(!prio)return}
+  SQ.q.push({t:String(t),who,c,kind,prio});pump();
 }
-function hush(){try{TTS.ok&&speechSynthesis.cancel()}catch(e){}}
+function pump(){
+  if(SQ.cur||!SQ.q.length)return;
+  let i=SQ.q.findIndex(x=>x.kind==='cust');if(i<0)i=0;
+  const it=SQ.q.splice(i,1)[0];SQ.cur=it;
+  const done=()=>{if(SQ.cur!==it)return;SQ.cur=null;clearTimeout(SQ.wd);setTimeout(pump,250)};
+  try{const u=new SpeechSynthesisUtterance(it.t.replace(/[„”"…]/g,' ').replace(/BLIK/g,'blik'));u.lang='pl-PL';
+    const [v,pi,ra]=voiceFor(it.who,it.c);if(v)u.voice=v;u.pitch=Math.max(0,Math.min(2,pi));u.rate=ra;
+    u.onend=done;u.onerror=done;SQ.wd=setTimeout(done,2000+it.t.length*90/ra);speechSynthesis.speak(u)}catch(e){done()}
+}
+function custTalking(){return TTS.on&&!!((SQ.cur&&SQ.cur.kind==='cust')||SQ.q.some(x=>x.kind==='cust'))}
+function hush(){SQ.q=[];SQ.cur=null;clearTimeout(SQ.wd);try{TTS.ok&&speechSynthesis.cancel()}catch(e){}}
 const ICO_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>',ICO_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6"/></svg>';
 function setVoice(on){TTS.on=on&&TTS.ok;const b=$('#voiceB');b.innerHTML=TTS.on?ICO_ON:ICO_OFF;b.classList.toggle('off',!TTS.on);b.setAttribute('aria-pressed',TTS.on);if(!TTS.on)hush();
   $('#vseg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',(x.dataset.v==='1')===TTS.on))}
@@ -475,12 +488,12 @@ function mkCust(type){
   return {g,vi:RI(0,9),pitch:g==='K'?R(.95,1.2):R(.55,.85),type:type||((S.we&&Math.random()<.28)?'boss':'n'),skin:pick(SK),hair:pick(HR),shirt:pick(SH),cap:Math.random()<.25?pick(['#c0392b','#2c3e50','#e67e22']):null,items,wait:0,atT:0,phase:'new',say:'',want:pick(['Karta','Gotówka','BLIK'])};
 }
 function newGame(){
-  S={pend:null,tr:null,t:0,len:192,zone:'ogrod',pat:100,legs:0,warm:100,score:0,queue:[],cur:null,sheet:null,reg:0,trans:0,next:null,nextSpawn:.6,nextRot:R(28,40),nextRadio:R(4,8),gate:{st:'shut',t:R(6,10)},stations:[],pos:1,walk:null,boom:[],we:P.we,paused:false,dirty:true,over:false,
+  S={leaving:null,pend:null,tr:null,t:0,len:192,zone:'ogrod',pat:100,legs:0,warm:100,score:0,queue:[],cur:null,sheet:null,reg:0,trans:0,next:null,nextSpawn:.6,nextRot:R(28,40),nextRadio:R(4,8),gate:{st:'shut',t:R(6,10)},stations:[],pos:1,walk:null,boom:[],we:P.we,paused:false,dirty:true,over:false,
     st:{served:0,steps:0,gate:0,caught:0,stolen:0,boom:0,boss:0,regul:0,rot:0,minWarm:100,wrong:0,ans:0,heavy:0,probs:0}};
   initZone();
 }
 function initZone(){
-  S.queue=[];S.cur=null;S.sheet=null;S.walk=null;S.boom=[];S.nextSpawn=.6;
+  S.queue=[];S.cur=null;S.leaving=null;S.sheet=null;S.walk=null;S.boom=[];S.nextSpawn=.6;
   if(S.zone==='samo'){S.stations=Array.from({length:6},()=>({c:null}));S.pos=1}
   if(S.zone==='bud')S.gate={st:'shut',t:R(5,9)};
   S.dirty=true;
@@ -497,6 +510,7 @@ function addScore(d,e){S.score=Math.max(0,S.score+d);if(d)popAt(e,(d>0?'+':'')+d
 
 /* ---------- rotation & regulki ---------- */
 const ZX={ogrod:13,kasy:38,samo:62,bud:85};
+function leave(){S.leaving=S.cur;S.cur=null}
 function busy(){return S.zone==='samo'?!!(S.sheet||S.walk):!!S.cur}
 function rotate(reason){
   if(S.pend)return;
@@ -546,10 +560,11 @@ function bossRound(c){
 function sheetCust(o){return o.kind==='samo'?(S.stations[o.st]&&S.stations[o.st].c):S.cur}
 function openSheet(o){o.age=0;o.nr=o.kind==='samo'?3:4.5;o.lim=o.kind==='boss'?11:o.kind==='samo'?0:13;
   const c=sheetCust(o);if(o.kind!=='samo'){o.q=cfill(o.q,c);o.opts.forEach(x=>x.t=cfill(x.t,c))}
-  S.sheet=o;S.dirty=true;speak(o.q,o.kind==='boss'?'boss':'klient',false,c)}
+  S.sheet=o;S.dirty=true;
+  if(o.kind!=='samo')speak(o.q,o.kind==='boss'?'boss':'klient',false,c);else if(!/ochrony/.test(o.who))speak(o.q,'rad')}
 function say(c,t){t=cfill(t,c);c.say=t;speak(t,c.type==='boss'?'boss':'klient',false,c)}
 function sheetTick(dt){
-  const sh=S.sheet;if(!sh)return;sh.age+=dt;
+  const sh=S.sheet;if(!sh)return;if(custTalking())return;sh.age+=dt;
   if(sh.age>=sh.nr){sh.nr+=sh.kind==='boss'?2.6:3.2;
     sh.rem=cfill(pick(sh.kind==='boss'?REMB:sh.kind==='samo'?REMS:REM));addPat(sh.kind==='boss'?-5:-3);
     speak(sh.rem,sh.kind==='boss'?'boss':'klient',false,sheetCust(sh));S.dirty=true}
@@ -557,7 +572,7 @@ function sheetTick(dt){
     if(!c){S.sheet=null;return}
     if(sh.kind==='boss'){c.anger=Math.min(100,c.anger+20);addPat(-6);bossRound(c);S.sheet.rem='Milczenie to też odpowiedź! SKANDAL!';return}
     addPat(-8);S.sheet=null;say(c,sh.kind==='ret'?'Nie to nie! Idę do Punktu Obsługi i opowiem, jak tu traktują ludzi!':'Dobra, nieważne. {sam} sprawdzę w internecie, skoro nikt tu nic nie wie.');
-    if(sh.kind==='ret'){S.st.boom++;S.cur=null}else c.phase='scan';S.dirty=true}
+    if(sh.kind==='ret'){S.st.boom++;leave()}else c.phase='scan';S.dirty=true}
 }
 function answer(i,e){
   const sh=S.sheet;if(!sh)return;const c=S.cur;
@@ -574,7 +589,7 @@ function answer(i,e){
     S.dirty=true;return;
   }
   S.sheet=null;say(c,o.r||'');
-  if(sh.kind==='ret'){S.st.boom++;S.cur=null}else c.phase='scan';
+  if(sh.kind==='ret'){S.st.boom++;leave()}else c.phase='scan';
   S.dirty=true;
 }
 function tapItem(i,e){
@@ -591,7 +606,7 @@ function pay(m,e){
   if(m!==c.want){addPat(-5);S.st.wrong++;sfx.bad();say(c,`Mówił{em} wyraźnie: ${c.want}!`);S.dirty=true;return}
   S.st.served++;sfx.ok();addScore(c.items.length*8+Math.max(0,Math.round(25-c.atT)),e);
   if(Math.random()<(S.we?.24:.17)){S.boom.push({c:{...c,type:'ret',reason:cfill(pick(BOOM),c)},t:R(4,8),t0:S.t})}
-  S.cur=null;S.dirty=true;
+  say(c,c.atT>30?pick(['No, nareszcie.','Ledwo zdążę na obiad.','Do widzenia. Może.']):pick(['Dziękuję, do widzenia.','Dziękuję.','Do widzenia, miłego dnia.','Paragon do torby, dziękuję.']));leave();S.dirty=true;
 }
 function counterUpdate(dt){
   S.nextSpawn-=dt;if(S.nextSpawn<=0&&S.queue.length<8){S.queue.push(mkCust());S.nextSpawn=S.we?R(3,5.5):R(5,8.5);S.dirty=true}
@@ -600,7 +615,8 @@ function counterUpdate(dt){
   S.queue.forEach(c=>c.wait+=dt);
   const q=S.queue.length;addPat(-dt*Math.max(0,q-3)*.55);
   if(!q&&!S.cur)S.pat=Math.min(100,S.pat+dt*.6);
-  if(!S.cur&&q&&!S.pend){S.cur=S.queue.shift();startCust(S.cur);S.dirty=true}
+  if(S.leaving&&!custTalking()){S.leaving=null;S.dirty=true}
+  if(!S.cur&&!S.leaving&&q&&!S.pend&&!custTalking()){S.cur=S.queue.shift();startCust(S.cur);S.dirty=true}
   if(S.cur){const c=S.cur;c.atT+=dt;if(S.sheet&&S.sheet.kind==='boss')addPat(-dt*1.3);
     if(!S.sheet&&(c.phase==='pay'||c.phase==='scan')){if(c.lp!==c.phase){c.lp=c.phase;c.idle=0;c.nr=c.phase==='pay'?4:11}
       c.idle+=dt;if(c.idle>=c.nr){c.nr+=c.phase==='pay'?3.5:6;addPat(c.phase==='pay'?-3:-1.5);say(c,pick(c.phase==='pay'?REMP:REMSC));S.dirty=true}}}
@@ -660,10 +676,10 @@ function renderStage(){
     if(z==='bud')h+=`<div class="gate ${S.gate.st}"><span>${S.gate.st==='open'?'BRAMA OTWARTA':S.gate.st==='warn'?'UWAGA BRAMA':'BRAMA'}</span></div>`;
     const q=S.queue;
     h+='<div class="queue">'+q.slice(0,7).map(c=>`<div class="qc">${cust(c,c.wait>25)}<i style="background:${c.wait>25?'#e0483e':c.wait>12?'#ffcf33':'#3fb36b'}"></i></div>`).join('')+(q.length>7?`<span class="lbl">+${q.length-7}</span>`:'')+(q.length?'':'<span class="lbl">Brak kolejki. Na razie.</span>')+'</div>';
-    const c=S.cur;
+    const c=S.cur||S.leaving,lv=!S.cur&&!!S.leaving;
     h+='<div class="desk"><div class="custwrap">'+(c?cust(c,c.type==='boss')+`<div class="bubble"><b>${c.type==='boss'?'Klient roszczeniowy':c.type==='ret'?'Klient-bumerang':'Klient'}</b>${esc(c.say||'…')}</div>`:'<div class="empty">Wolna kasa. Podejrzanie cicho.</div>')+'</div>';
-    h+='<div class="belt">'+(c?c.items.map((it,i)=>`<button type="button" class="item${it.left<=0?' done':''}" data-it="${i}"><span class="e">${it.e}</span>${esc(it.n)}${it.need>1?'<span class="hv">KG</span>':''}${it.need>1&&it.left>0?`<span class="pg"><i style="width:${(1-it.left/it.need)*100}%"></i></span>`:''}</button>`).join(''):'')+'</div></div>';
-    h+='<div class="acts">'+(c&&c.phase==='pay'?['Karta','Gotówka','BLIK'].map(m=>`<button type="button" data-pay="${m}">${m}</button>`).join(''):`<div class="lead">${c&&c.phase==='scan'?'Stukaj w towary, żeby skanować'+(S.warm<40?' – zmarznięte ręce działają wolniej':''):c?'Klient mówi…':'Czekasz na klienta'}</div>`)+'</div>';
+    h+='<div class="belt">'+(c&&!lv?c.items.map((it,i)=>`<button type="button" class="item${it.left<=0?' done':''}" data-it="${i}"><span class="e">${it.e}</span>${esc(it.n)}${it.need>1?'<span class="hv">KG</span>':''}${it.need>1&&it.left>0?`<span class="pg"><i style="width:${(1-it.left/it.need)*100}%"></i></span>`:''}</button>`).join(''):'')+'</div></div>';
+    h+='<div class="acts">'+(lv?'<div class="lead">Klient kończy mówić i odchodzi…</div>':c&&c.phase==='pay'?['Karta','Gotówka','BLIK'].map(m=>`<button type="button" data-pay="${m}">${m}</button>`).join(''):`<div class="lead">${c&&c.phase==='scan'?'Stukaj w towary, żeby skanować'+(S.warm<40?' – zmarznięte ręce działają wolniej':''):c?'Klient mówi…':'Czekasz na klienta'}</div>`)+'</div>';
   }
   const sh=S.sheet;
   if(sh){const reg=S.reg>0;
@@ -690,7 +706,7 @@ function renderHUD(){
 /* ---------- loop ---------- */
 function update(dt){
   if(S.trans>0){transTick(dt);return}
-  if(S.pend&&!busy()){startTrans();return}
+  if(S.pend&&!busy()&&!S.leaving&&!custTalking()){startTrans();return}
   S.t+=dt;if(S.t>=S.len){endShift();return}
   const m=mul(),z=S.zone;
   S.st.steps+=dt*(z==='samo'?.5:1.3);
